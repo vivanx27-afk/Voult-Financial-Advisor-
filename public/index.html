@@ -417,22 +417,25 @@ html[data-theme="light"] .chapter-dots { background: rgba(255, 255, 255, 0.78); 
 /* ==========================================================================
    CINEMATIC 3D HERO
    ========================================================================== */
+section[id] { scroll-margin-top: 90px; }
 .hero {
   position: relative;
-  min-height: 85vh;
+  min-height: min(680px, calc(100vh - 104px));
+  min-height: min(680px, calc(100svh - 104px));
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   border-radius: 34px;
   border: 1px solid var(--border-strong);
   background: var(--bg-elevated);
   overflow: hidden;
   margin-bottom: 24px;
-  padding: 68px 54px 50px;
+  padding: 46px 52px 32px;
   box-shadow: var(--specular), var(--shadow-lg);
+  animation: heroFrameIn 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @media (max-width: 768px) {
-  .hero { min-height: 76vh; padding: 42px 24px 34px; border-radius: 26px; }
+  .hero { min-height: auto; padding: 34px 22px 26px; border-radius: 26px; gap: 28px; }
 }
 .hero-bg-img {
   position: absolute;
@@ -441,11 +444,12 @@ html[data-theme="light"] .chapter-dots { background: rgba(255, 255, 255, 0.78); 
   height: 112%;
   object-fit: cover;
   z-index: 0;
-  opacity: 0.80;
+  opacity: 0.84;
   will-change: transform;
   pointer-events: none;
+  animation: heroBgSettle 1900ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-html[data-theme="light"] .hero-bg-img { opacity: 0.22; filter: brightness(1.12); }
+html[data-theme="light"] .hero-bg-img { opacity: 0.24; filter: brightness(1.12); }
 #hero-canvas {
   position: absolute;
   inset: 0;
@@ -460,12 +464,17 @@ html[data-theme="light"] .hero-bg-img { opacity: 0.22; filter: brightness(1.12);
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: var(--hero-scrim);
+  background:
+    linear-gradient(96deg, rgba(4, 5, 10, 0.88) 0%, rgba(4, 5, 10, 0.62) 42%, rgba(4, 5, 10, 0.14) 78%, rgba(4, 5, 10, 0.24) 100%),
+    linear-gradient(180deg, rgba(4, 5, 10, 0.28) 0%, rgba(4, 5, 10, 0) 28%, rgba(4, 5, 10, 0.72) 100%);
 }
+html[data-theme="light"] .hero-overlay { background: var(--hero-scrim); }
 .hero-content {
   position: relative;
   z-index: 3;
-  max-width: 650px;
+  max-width: 610px;
+  margin: auto 0;
+  padding: 12px 0 8px;
   will-change: transform, opacity;
 }
 
@@ -473,17 +482,19 @@ html[data-theme="light"] .hero-bg-img { opacity: 0.22; filter: brightness(1.12);
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--accent-2);
-  background: rgba(10, 132, 255, 0.13);
-  border: 1px solid rgba(90, 200, 250, 0.28);
+  background: rgba(10, 132, 255, 0.12);
+  border: 1px solid rgba(90, 200, 250, 0.26);
   box-shadow: var(--specular);
-  padding: 6px 15px;
+  padding: 6px 14px;
   border-radius: 999px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 .kicker-dot {
   width: 7px;
@@ -500,18 +511,18 @@ html[data-theme="light"] .hero-bg-img { opacity: 0.22; filter: brightness(1.12);
 
 .hero-title {
   margin: 0;
-  font-size: clamp(3.05rem, 6.5vw, 5.45rem);
+  font-size: clamp(2.9rem, 6.2vw, 5.15rem);
   font-weight: 700;
   letter-spacing: -0.045em;
-  line-height: 1.00;
+  line-height: 0.99;
 }
 .gradient-text {
-  background: linear-gradient(112deg, #ffffff 0%, #8ed8ff 40%, var(--gold-bright) 78%, #ffffff 100%);
+  background: linear-gradient(112deg, #ffffff 0%, #8ed8ff 38%, var(--gold-bright) 76%, #ffffff 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: subtleSheen 9s linear infinite;
+  animation: subtleSheen 8s linear infinite;
 }
 @keyframes subtleSheen {
   0% { background-position: 0% center; }
@@ -524,42 +535,142 @@ html[data-theme="light"] .gradient-text {
   background-clip: text;
   color: transparent;
 }
-.hero-sub {
-  margin: 22px 0 32px;
-  font-size: clamp(1.06rem, 1.38vw, 1.22rem);
-  color: var(--text-soft);
-  line-height: 1.56;
-  letter-spacing: -0.012em;
-  max-width: 50ch;
+.hero-accent-rule {
+  width: 76px;
+  height: 3px;
+  margin: 20px 0 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--gold-bright) 100%);
+  transform-origin: left center;
+  animation: heroRuleGrow 760ms cubic-bezier(0.16, 1, 0.3, 1) 340ms both;
 }
-.hero-sub strong { color: var(--text); font-weight: 600; }
+.hero-sub {
+  margin: 0 0 22px;
+  font-size: clamp(1.08rem, 1.55vw, 1.32rem);
+  font-weight: 500;
+  color: var(--text-soft);
+  line-height: 1.45;
+  letter-spacing: -0.016em;
+  max-width: 36ch;
+}
+.hero-sub strong { color: var(--text); font-weight: 650; }
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(18, 20, 28, 0.54);
+  color: var(--text-soft);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 200ms ease, border-color 200ms ease, color 200ms ease, background 200ms ease;
+  animation: heroPillIn 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-pill::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 8px rgba(228, 186, 100, 0.7);
+}
+.hero-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(228, 186, 100, 0.5);
+  color: var(--text);
+  background: rgba(28, 30, 42, 0.72);
+}
+.hero-pill:nth-child(1) { animation-delay: 440ms; }
+.hero-pill:nth-child(2) { animation-delay: 500ms; }
+.hero-pill:nth-child(3) { animation-delay: 560ms; }
+.hero-pill:nth-child(4) { animation-delay: 620ms; }
+html[data-theme="light"] .hero-pill {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #1e293b;
+}
+
+.btn-hero-glass {
+  background: rgba(18, 20, 28, 0.58);
+  color: var(--gold-bright);
+  border: 1px solid rgba(228, 186, 100, 0.44);
+  box-shadow: var(--specular), 0 10px 26px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.btn-hero-glass:hover {
+  transform: translateY(-2px);
+  background: rgba(228, 186, 100, 0.16);
+  border-color: var(--gold-bright);
+  color: #fff3d1;
+}
+html[data-theme="light"] .btn-hero-glass {
+  background: rgba(255, 255, 255, 0.86);
+  color: #8a5e08;
+  border-color: rgba(166, 119, 28, 0.45);
+}
 
 .hero-stats {
   position: relative;
   z-index: 3;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 50px;
-  max-width: 780px;
-}
-@media (max-width: 768px) {
-  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; }
-}
-.hero-stat {
-  padding: 15px 17px;
+  margin-top: 26px;
+  max-width: 720px;
   border-radius: 20px;
-  border: 1px solid var(--border);
-  background: rgba(20, 20, 26, 0.56);
-  box-shadow: var(--specular);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(12, 14, 20, 0.58);
+  box-shadow: var(--specular), 0 14px 34px rgba(0, 0, 0, 0.28);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-  transition: transform 200ms ease, border-color 200ms ease;
+  overflow: hidden;
 }
-.hero-stat:hover { transform: translateY(-2px); border-color: var(--border-strong); }
-html[data-theme="light"] .hero-stat { background: rgba(255, 255, 255, 0.80); }
-.hero-stat-val { font-size: 20px; font-weight: 700; letter-spacing: -0.025em; color: var(--text); }
-.hero-stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+@media (max-width: 768px) {
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 12px; }
+}
+.hero-stat {
+  padding: 13px 18px;
+  position: relative;
+  transition: background 200ms ease;
+  animation: heroStatIn 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-stat:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.09);
+}
+@media (max-width: 768px) {
+  .hero-stat:nth-child(2n)::after { display: none; }
+  .hero-stat:nth-child(-n+2) { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+}
+.hero-stat:nth-child(1) { animation-delay: 640ms; }
+.hero-stat:nth-child(2) { animation-delay: 710ms; }
+.hero-stat:nth-child(3) { animation-delay: 780ms; }
+.hero-stat:nth-child(4) { animation-delay: 850ms; }
+.hero-stat:hover { background: rgba(255, 255, 255, 0.05); }
+html[data-theme="light"] .hero-stats {
+  background: rgba(255, 255, 255, 0.84);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+html[data-theme="light"] .hero-stat:not(:last-child)::after { background: rgba(15, 23, 42, 0.1); }
+.hero-stat-val { font-size: 18px; font-weight: 700; letter-spacing: -0.025em; color: var(--text); }
+.hero-stat-lbl { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
 .scroll-cue {
   position: absolute;
@@ -1219,26 +1330,156 @@ footer {
    Floating Toast Notifications · iPhone Mobile Bottom Tab Bar
    ========================================================================== */
 
-/* Hero choreographed word-mask entrance */
-.hero-mask { display: block; overflow: hidden; padding-bottom: 0.06em; }
+/* Hero choreographed entrance + cinematic opening brand intro */
+.hero-mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
 .hero-mask > span {
   display: inline-block;
-  animation: heroRise 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: heroRise 860ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
 }
-.hero-mask.delay-1 > span { animation-delay: 110ms; }
+.hero-mask.delay-1 > span { animation-delay: 260ms; }
 @keyframes heroRise {
-  from { opacity: 0; transform: translate3d(0, 108%, 0); }
-  to { opacity: 1; transform: translate3d(0, 0%, 0); }
+  from { opacity: 0; transform: translate3d(0, 112%, 0) rotateX(18deg); }
+  to { opacity: 1; transform: translate3d(0, 0%, 0) rotateX(0deg); }
+}
+@keyframes heroFrameIn {
+  from { opacity: 0; transform: scale(0.982); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes heroBgSettle {
+  from { transform: scale(1.09); }
+  to { transform: scale(1.01); }
+}
+@keyframes heroRuleGrow {
+  from { opacity: 0; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+@keyframes heroPillIn {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.96); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes heroStatIn {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 .hero-fade {
-  animation: heroFadeUp 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroFadeUp 760ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
 }
-.hero-fade-1 { animation-delay: 180ms; }
-.hero-fade-2 { animation-delay: 280ms; }
-.hero-fade-3 { animation-delay: 390ms; }
+.hero-fade-1 { animation-delay: 390ms; }
+.hero-fade-2 { animation-delay: 540ms; }
+.hero-fade-3 { animation-delay: 640ms; }
 @keyframes heroFadeUp {
   from { opacity: 0; transform: translate3d(0, 18px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.hero .btn-primary::after {
+  animation: btnAutoSheen 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1.05s 1 both;
+}
+@keyframes btnAutoSheen {
+  0% { left: -60%; }
+  100% { left: 135%; }
+}
+
+/* Pause hero choreography until opening intro veil finishes revealing */
+body.intro-active .hero,
+body.intro-active .hero-bg-img,
+body.intro-active .hero-mask > span,
+body.intro-active .hero-accent-rule,
+body.intro-active .hero-fade,
+body.intro-active .hero-pill,
+body.intro-active .hero-stat,
+body.intro-active .hero .btn-primary::after {
+  animation-play-state: paused !important;
+}
+
+/* Fast cinematic brand splash (once per session, ~1.15s) */
+#voult-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 44%, rgba(10, 132, 255, 0.22) 0%, rgba(228, 186, 100, 0.08) 28%, #020306 68%);
+  opacity: 1;
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#voult-intro.hide {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+.intro-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.intro-mark {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  display: grid;
+  place-items: center;
+}
+.intro-ring {
+  position: absolute;
+  inset: 0;
+  width: 86px;
+  height: 86px;
+  transform: rotate(-90deg);
+}
+.intro-ring circle {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 246;
+  stroke-dashoffset: 246;
+  animation: introRingDraw 720ms cubic-bezier(0.22, 1, 0.36, 1) 40ms forwards;
+}
+@keyframes introRingDraw {
+  to { stroke-dashoffset: 0; }
+}
+.intro-rupee {
+  font-size: 36px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 0 26px rgba(90, 200, 250, 0.72), 0 0 42px rgba(228, 186, 100, 0.38);
+  animation: introGlyphPop 560ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+@keyframes introGlyphPop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+.intro-word {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #f5f5f7;
+  animation: heroFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+}
+.intro-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-top: -10px;
+  animation: heroFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+}
+.intro-bar {
+  width: 112px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  margin-top: 6px;
+}
+.intro-bar span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--gold-bright));
+  transform-origin: left center;
+  animation: heroRuleGrow 780ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
 }
 
 /* Specular diagonal light-sheen sweep on primary & gold CTAs */
@@ -3162,22 +3403,29 @@ window.hydrateVoultAssets = function () {
         '<canvas id="hero-canvas"></canvas>' +
         '<div class="hero-overlay"></div>' +
         '<div class="hero-content">' +
-          '<div class="kicker hero-fade"><span class="kicker-dot"></span>Private-Grade · India 18+ · Local-First</div>' +
+          '<div class="kicker hero-fade"><span class="kicker-dot"></span>India 18+ · Local-First</div>' +
           '<h1 class="hero-title">' +
             '<span class="hero-mask"><span>Clarity for</span></span>' +
             '<span class="hero-mask delay-1"><span class="gradient-text">every rupee.</span></span>' +
           '</h1>' +
-          '<p class="hero-sub hero-fade hero-fade-1">Enter just your <strong>name, age, profession, and monthly salary</strong>. Voult instantly maps out your SIP strategy, purchase savings timeline, emergency reserve, tax regime, and five-pillar wealth plan — privately on your device.</p>' +
+          '<div class="hero-accent-rule" aria-hidden="true"></div>' +
+          '<p class="hero-sub hero-fade hero-fade-1">Turn your salary into a <strong>clear wealth plan</strong> — in 60 seconds.</p>' +
+          '<div class="hero-pills" aria-label="Key capabilities">' +
+            '<a class="hero-pill" href="#/plan" data-route="/plan">SIP Strategy</a>' +
+            '<a class="hero-pill" href="#/afford" data-route="/afford">Purchase Planner</a>' +
+            '<a class="hero-pill" href="#/plan" data-route="/plan">Tax Regime</a>' +
+            '<a class="hero-pill" href="#/shield" data-route="/shield">Scam Shield</a>' +
+          '</div>' +
           '<div class="btn-row hero-fade hero-fade-2">' +
-            '<a class="btn btn-primary" href="#/start" data-route="/start">Build My Blueprint</a>' +
-            '<a class="btn btn-gold" href="#/plan" data-route="/plan">Explore 5-Pillar Wealth Plan</a>' +
+            '<a class="btn btn-primary" href="#/start" data-route="/start">Build My Blueprint →</a>' +
+            '<a class="btn btn-hero-glass" href="#/plan" data-route="/plan">5-Pillar Plan</a>' +
           '</div>' +
         '</div>' +
-        '<div class="hero-stats hero-fade hero-fade-3">' +
-          '<div class="hero-stat"><div class="hero-stat-val accent-2 tabular">4 Inputs</div><div class="hero-stat-lbl">Instant Wealth Blueprint</div></div>' +
-          '<div class="hero-stat"><div class="hero-stat-val gold tabular">5 Pillars</div><div class="hero-stat-lbl">Full Advisory Roadmap</div></div>' +
-          '<div class="hero-stat"><div class="hero-stat-val ok tabular">100% Local</div><div class="hero-stat-lbl">Zero PINs, OTPs or Logins</div></div>' +
-          '<div class="hero-stat"><div class="hero-stat-val tabular">Live News</div><div class="hero-stat-lbl">India &amp; Global Markets</div></div>' +
+        '<div class="hero-stats">' +
+          '<div class="hero-stat"><div class="hero-stat-val accent-2 tabular">4 Inputs</div><div class="hero-stat-lbl">Instant blueprint</div></div>' +
+          '<div class="hero-stat"><div class="hero-stat-val gold tabular">5 Pillars</div><div class="hero-stat-lbl">Full roadmap</div></div>' +
+          '<div class="hero-stat"><div class="hero-stat-val ok tabular">Private</div><div class="hero-stat-lbl">No PINs or OTPs</div></div>' +
+          '<div class="hero-stat"><div class="hero-stat-val tabular">Live News</div><div class="hero-stat-lbl">India markets</div></div>' +
         '</div>' +
         '<div class="scroll-cue"><span class="scroll-cue-mouse"></span><span>Scroll</span></div>' +
       '</section>' +
@@ -4361,6 +4609,42 @@ window.hydrateVoultAssets = function () {
       });
     }
     render(true);
+
+    // One-time cinematic brand intro (~1.1s), plays once per tab session
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var introSeen = false;
+    try { introSeen = sessionStorage.getItem('voult_intro_seen') === '1'; } catch (ignore) {}
+    if (!prefersReduced && !introSeen) {
+      try { sessionStorage.setItem('voult_intro_seen', '1'); } catch (ignore) {}
+      document.body.classList.add('intro-active');
+      var intro = document.createElement('div');
+      intro.id = 'voult-intro';
+      intro.setAttribute('aria-hidden', 'true');
+      intro.innerHTML =
+        '<div class="intro-inner">' +
+          '<div class="intro-mark">' +
+            '<svg class="intro-ring" viewBox="0 0 86 86">' +
+              '<defs><linearGradient id="introGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+                '<stop offset="0%" stop-color="#0a84ff"/>' +
+                '<stop offset="100%" stop-color="#e4ba64"/>' +
+              '</linearGradient></defs>' +
+              '<circle cx="43" cy="43" r="39" stroke="url(#introGrad)"/>' +
+            '</svg>' +
+            '<span class="intro-rupee">₹</span>' +
+          '</div>' +
+          '<div class="intro-word">Voult</div>' +
+          '<div class="intro-tag">Wealth</div>' +
+          '<div class="intro-bar"><span></span></div>' +
+        '</div>';
+      document.body.appendChild(intro);
+      setTimeout(function () {
+        document.body.classList.remove('intro-active');
+        intro.classList.add('hide');
+      }, 860);
+      setTimeout(function () {
+        if (intro.parentNode) intro.parentNode.removeChild(intro);
+      }, 1500);
+    }
   } catch (err) {
     showError(err && err.message ? err.message : String(err));
   }
