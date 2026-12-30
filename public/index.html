@@ -445,106 +445,91 @@ html[data-theme="light"] .chapter-dots { background: rgba(255, 255, 255, 0.78); 
 
 section[id] { scroll-margin-top: 90px; }
 /* ==========================================================================
-   WEALTH OS HERO COCKPIT — Developer-Tool Grade + 3D Coin Stage
+   CLEAN IPHONE-STYLE HERO — Calm SF Typography + Live Wealth Preview
    ========================================================================== */
 .hero {
   position: relative;
-  min-height: min(700px, calc(100vh - 96px));
-  min-height: min(700px, calc(100svh - 96px));
+  min-height: min(620px, calc(100vh - 102px));
+  min-height: min(620px, calc(100svh - 102px));
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   border-radius: 32px;
   border: 1px solid var(--border-strong);
   background: var(--bg-elevated);
   overflow: hidden;
   margin-bottom: 24px;
-  padding: 26px 38px 24px;
+  padding: 36px 44px 28px;
   box-shadow: var(--specular), var(--shadow-lg);
   animation: heroFrameIn 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
   --mx: 68%;
   --my: 44%;
 }
 @media (max-width: 1024px) {
-  .hero { min-height: auto; padding: 24px 22px 24px; border-radius: 26px; gap: 20px; }
-}
-.hero-grid-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.036) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.036) 1px, transparent 1px);
-  background-size: 46px 46px;
-  -webkit-mask-image: radial-gradient(ellipse 76% 74% at 32% 46%, #000 0%, rgba(0,0,0,0.45) 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse 76% 74% at 32% 46%, #000 0%, rgba(0,0,0,0.45) 55%, transparent 100%);
-}
-html[data-theme="light"] .hero-grid-overlay {
-  background-image:
-    linear-gradient(rgba(15, 23, 42, 0.048) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.048) 1px, transparent 1px);
+  .hero { min-height: auto; padding: 28px 22px 24px; border-radius: 26px; }
 }
 .hero-spotlight {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: radial-gradient(480px circle at var(--mx) var(--my), rgba(90, 200, 250, 0.12), rgba(228, 186, 100, 0.05) 38%, transparent 72%);
+  background: radial-gradient(460px circle at var(--mx) var(--my), rgba(90, 200, 250, 0.09), rgba(228, 186, 100, 0.04) 40%, transparent 72%);
   transition: opacity 280ms ease;
-}
-.hero-hud-row {
-  position: relative;
-  z-index: 4;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(210, 210, 215, 0.56);
-  margin-bottom: 14px;
-}
-html[data-theme="light"] .hero-hud-row { color: rgba(30, 41, 59, 0.62); }
-.hero-hud-left, .hero-hud-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.hud-live { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); }
-.hud-live-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ok);
-  box-shadow: 0 0 10px var(--ok);
-  animation: pulseDot 2s ease-in-out infinite;
 }
 .hero-stage-grid {
   position: relative;
   z-index: 4;
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-  gap: 34px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 40px;
   align-items: center;
   margin: auto 0;
 }
 @media (max-width: 1024px) {
-  .hero-stage-grid { grid-template-columns: 1fr; gap: 24px; }
+  .hero-stage-grid { grid-template-columns: 1fr; gap: 26px; }
 }
-.hero-content { max-width: 590px; margin: 0; padding: 4px 0; }
+.hero-content { max-width: 520px; margin: 0; padding: 0; }
 
-/* Slot-flip rotating headline */
+/* Subtle iOS eyebrow */
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-2);
+  margin-bottom: 14px;
+  letter-spacing: -0.005em;
+}
+.hero-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 8px rgba(48, 209, 88, 0.7);
+}
+
+/* Calm, iPhone-proportioned slot-flip headline */
 .hero-title {
   margin: 0;
-  font-size: clamp(2.55rem, 4.9vw, 4.25rem);
+  font-size: clamp(2.15rem, 3.65vw, 3.25rem);
   font-weight: 700;
-  letter-spacing: -0.044em;
-  line-height: 1.02;
+  letter-spacing: -0.032em;
+  line-height: 1.08;
+}
+.hero-sub {
+  margin: 16px 0 22px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-soft);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  max-width: 34ch;
 }
 .slot-window {
   display: inline-block;
   position: relative;
-  height: 1.12em;
+  height: 1.14em;
   overflow: hidden;
   vertical-align: bottom;
 }
@@ -555,10 +540,10 @@ html[data-theme="light"] .hero-hud-row { color: rgba(30, 41, 59, 0.62); }
   animation: slotCycle 10.4s cubic-bezier(0.76, 0, 0.24, 1) infinite;
 }
 .slot-track span {
-  height: 1.12em;
-  line-height: 1.12em;
+  height: 1.14em;
+  line-height: 1.14em;
   white-space: nowrap;
-  padding-right: 0.08em;
+  padding-right: 0.06em;
 }
 @keyframes slotCycle {
   0%, 19% { transform: translateY(0%); }
@@ -568,53 +553,50 @@ html[data-theme="light"] .hero-hud-row { color: rgba(30, 41, 59, 0.62); }
   100% { transform: translateY(-80%); }
 }
 
-/* Life-stage interactive chips */
+/* Simple iOS-style life-stage chips */
 .stage-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 .stage-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 5px;
+  padding: 6px 13px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(14, 16, 24, 0.6);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--text-soft);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   cursor: pointer;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, color 180ms ease;
 }
 .stage-chip:hover {
   transform: translateY(-1px);
-  border-color: rgba(90, 200, 250, 0.45);
+  border-color: rgba(255, 255, 255, 0.28);
   color: var(--text);
 }
 .stage-chip.active {
-  background: linear-gradient(135deg, rgba(10, 132, 255, 0.28), rgba(228, 186, 100, 0.22));
-  border-color: rgba(228, 186, 100, 0.68);
-  color: #fff;
-  box-shadow: 0 0 18px rgba(10, 132, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-}
-.stage-chip .sc-amt {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10.5px;
-  opacity: 0.72;
+  background: rgba(255, 255, 255, 0.94);
+  border-color: #fff;
+  color: #0b0d12;
+  font-weight: 600;
 }
 html[data-theme="light"] .stage-chip {
   background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(15, 23, 42, 0.14);
-  color: #1e293b;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #334155;
 }
 html[data-theme="light"] .stage-chip.active {
-  background: linear-gradient(135deg, rgba(10, 132, 255, 0.14), rgba(166, 119, 28, 0.16));
-  color: #0f172a;
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #fff;
 }
 
 /* Magnetic CTA + click ripple */
@@ -627,161 +609,168 @@ html[data-theme="light"] .stage-chip.active {
 .btn-ripple {
   position: absolute;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.42);
   transform: scale(0);
   pointer-events: none;
   animation: btnRippleAnim 600ms ease-out forwards;
 }
-@keyframes btnRippleAnim {
-  to { transform: scale(4); opacity: 0; }
-}
+@keyframes btnRippleAnim { to { transform: scale(4); opacity: 0; } }
 
-/* Developer-Tool Frosted Glass Cockpit Window */
+/* Clean iOS Frosted Glass Wealth Preview Card */
 .hero-cockpit {
   position: relative;
-  border-radius: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: linear-gradient(165deg, rgba(16, 20, 30, 0.82) 0%, rgba(9, 11, 18, 0.90) 100%);
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(18, 20, 28, 0.78);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 28px 68px rgba(0, 0, 0, 0.56),
-    0 0 0 1px rgba(10, 132, 255, 0.08);
-  backdrop-filter: blur(26px) saturate(160%);
-  -webkit-backdrop-filter: blur(26px) saturate(160%);
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 24px 56px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
   overflow: hidden;
   transform-style: preserve-3d;
   will-change: transform;
-  animation: cockpitEnter 880ms cubic-bezier(0.16, 1, 0.3, 1) 420ms both;
+  animation: cockpitEnter 820ms cubic-bezier(0.16, 1, 0.3, 1) 360ms both;
 }
 @keyframes cockpitEnter {
-  from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.96); }
+  from { opacity: 0; transform: translate3d(0, 20px, 0) scale(0.97); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 body.intro-active .hero-cockpit { animation-play-state: paused !important; }
 html[data-theme="light"] .hero-cockpit {
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 247, 252, 0.96) 100%);
-  border-color: rgba(15, 23, 42, 0.14);
-  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
 }
+
 .ck-chrome {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 10px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.025);
+  gap: 12px;
+  padding: 16px 20px 12px;
 }
-html[data-theme="light"] .ck-chrome { border-bottom-color: rgba(15, 23, 42, 0.08); }
-.ck-dots { display: flex; gap: 6px; align-items: center; }
-.ck-dots span { width: 9px; height: 9px; border-radius: 50%; }
-.ck-dots span:nth-child(1) { background: #ff5f57; }
-.ck-dots span:nth-child(2) { background: #febc2e; }
-.ck-dots span:nth-child(3) { background: #28c840; }
+.ck-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+/* Authentic iOS Segmented Control */
 .ck-tabs {
   display: inline-flex;
-  padding: 2px;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(120, 120, 128, 0.24);
 }
+html[data-theme="light"] .ck-tabs { background: rgba(118, 118, 128, 0.12); }
 .ck-tab {
   border: 0;
   background: transparent;
-  color: var(--muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 7px;
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: background 180ms ease, color 180ms ease;
+  letter-spacing: -0.01em;
+  transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
 }
 .ck-tab:hover { color: var(--text); }
 .ck-tab.active {
-  background: rgba(10, 132, 255, 0.24);
+  background: rgba(255, 255, 255, 0.18);
   color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
 }
-html[data-theme="light"] .ck-tab.active { background: #0a84ff; color: #fff; }
-.ck-badge {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10px;
-  color: var(--ok);
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
+html[data-theme="light"] .ck-tab.active {
+  background: #fff;
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
 }
-.ck-body { padding: 16px 18px 14px; min-height: 294px; display: flex; flex-direction: column; justify-content: space-between; }
-.ck-pane { display: none; flex-direction: column; gap: 13px; }
+
+.ck-body { padding: 4px 20px 20px; }
+.ck-pane { display: none; flex-direction: column; gap: 14px; min-height: 288px; justify-content: space-between; }
 .ck-pane.active { display: flex; animation: fadeIn 220ms ease both; }
 
-/* Live Salary Slider */
+/* Salary Header & Slider */
 .ck-slider-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 8px;
+  margin-bottom: 8px;
 }
 .ck-lbl {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--muted);
+  letter-spacing: -0.005em;
 }
 .ck-salary-val {
-  font-size: 24px;
-  font-weight: 800;
+  font-size: 26px;
+  font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
-.ck-salary-val span { font-size: 12px; font-weight: 500; color: var(--muted); }
+.ck-salary-val span { font-size: 13px; font-weight: 400; color: var(--muted); }
 .ck-range {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 6px;
+  height: 5px;
   border-radius: 999px;
   outline: none;
   cursor: pointer;
-  background: linear-gradient(90deg, var(--accent) 0%, var(--gold-bright) var(--pct, 21%), rgba(255,255,255,0.12) var(--pct, 21%));
+  background: linear-gradient(90deg, var(--accent) 0%, #5ac8fa var(--pct, 21%), rgba(255,255,255,0.14) var(--pct, 21%));
 }
 .ck-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: #fff;
-  border: 2.5px solid var(--accent);
-  box-shadow: 0 0 14px rgba(10, 132, 255, 0.72);
+  border: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
   transition: transform 140ms ease;
 }
-.ck-range::-webkit-slider-thumb:hover { transform: scale(1.16); }
+.ck-range::-webkit-slider-thumb:hover { transform: scale(1.08); }
 .ck-range::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: #fff;
-  border: 2.5px solid var(--accent);
-  box-shadow: 0 0 14px rgba(10, 132, 255, 0.72);
+  border: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
 /* Allocation proportional bar */
 .ck-alloc-bar {
   display: flex;
-  height: 8px;
+  height: 7px;
   border-radius: 999px;
   overflow: hidden;
   gap: 2px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
 }
 .ck-alloc-bar i { display: block; height: 100%; transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1); border-radius: 999px; }
 .ck-seg-needs { background: #64748b; }
-.ck-seg-wants { background: var(--accent-2); }
-.ck-seg-sip { background: linear-gradient(90deg, var(--accent), var(--gold-bright)); }
+.ck-seg-wants { background: #5ac8fa; }
+.ck-seg-sip { background: #e4ba64; }
+.ck-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.ck-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.ck-legend i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 
 .ck-metrics {
   display: grid;
@@ -789,105 +778,141 @@ html[data-theme="light"] .ck-tab.active { background: #0a84ff; color: #fff; }
   gap: 8px;
 }
 .ck-metric {
-  padding: 9px 10px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.032);
-}
-html[data-theme="light"] .ck-metric { border-color: rgba(15, 23, 42, 0.08); background: rgba(15, 23, 42, 0.03); }
-.ck-metric-k { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-.ck-metric-v { font-size: 14.5px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
-
-/* Self-drawing compounding SVG curve */
-.ck-chart-wrap {
-  position: relative;
+  padding: 10px 11px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(4, 7, 14, 0.48);
-  padding: 10px 12px 6px;
+  background: rgba(255, 255, 255, 0.05);
 }
-html[data-theme="light"] .ck-chart-wrap { background: rgba(10, 132, 255, 0.04); border-color: rgba(15, 23, 42, 0.08); }
+html[data-theme="light"] .ck-metric { background: rgba(15, 23, 42, 0.045); }
+.ck-metric-k { font-size: 11px; font-weight: 500; color: var(--muted); }
+.ck-metric-v { font-size: 15px; font-weight: 600; margin-top: 2px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+/* Smooth Apple Stocks-style compounding curve */
+.ck-chart-wrap {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  padding: 12px 14px 8px;
+}
+html[data-theme="light"] .ck-chart-wrap { background: rgba(10, 132, 255, 0.045); }
 .ck-chart-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 11px;
-  margin-bottom: 4px;
+  font-size: 12px;
+  margin-bottom: 6px;
 }
-.ck-chart-svg { width: 100%; height: 92px; display: block; overflow: visible; }
+.ck-chart-svg { width: 100%; height: 78px; display: block; overflow: visible; }
 .ck-curve-line {
   fill: none;
   stroke: url(#ckCurveGrad);
-  stroke-width: 2.6;
+  stroke-width: 2.5;
   stroke-linecap: round;
+  stroke-linejoin: round;
   stroke-dasharray: 460;
   stroke-dashoffset: 460;
-  animation: ckDrawCurve 1.35s cubic-bezier(0.22, 1, 0.36, 1) 520ms forwards;
+  animation: ckDrawCurve 1.25s cubic-bezier(0.22, 1, 0.36, 1) 480ms forwards;
 }
 .ck-curve-line.drawn { stroke-dashoffset: 0; animation: none; }
 @keyframes ckDrawCurve { to { stroke-dashoffset: 0; } }
 .ck-tip-pulse {
   transform-box: fill-box;
   transform-origin: center;
-  animation: ckTipPing 1.9s ease-out infinite;
+  animation: ckTipPing 2s ease-out infinite;
 }
 @keyframes ckTipPing {
-  0% { transform: scale(1); opacity: 0.9; }
-  100% { transform: scale(2.8); opacity: 0; }
+  0% { transform: scale(1); opacity: 0.85; }
+  100% { transform: scale(2.6); opacity: 0; }
 }
 .ck-axis {
   display: flex;
   justify-content: space-between;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9.5px;
+  font-size: 11px;
   color: var(--muted);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
-/* Formula & JSON developer panes */
-.ck-code {
-  margin: 0;
-  padding: 12px 14px;
-  border-radius: 13px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(3, 5, 11, 0.72);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11.8px;
-  line-height: 1.62;
-  color: #dbeafe;
-  overflow-x: auto;
-  white-space: pre;
+/* Growth tab: horizon selector */
+.hz-pills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
 }
-html[data-theme="light"] .ck-code { background: #0f172a; color: #e2e8f0; }
-.tok-k { color: #7dd3fc; }
-.tok-s { color: #fcd34d; }
-.tok-n { color: #86efac; }
-.tok-c { color: #64748b; font-style: italic; }
-.ck-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 9px 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.02);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10.5px;
-  color: var(--muted);
-}
-.ck-foot-btn {
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
+.hz-pill {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--text-soft);
   font-family: inherit;
-  font-size: 10.5px;
-  padding: 3px 9px;
-  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 0;
+  border-radius: 10px;
   cursor: pointer;
-  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
 }
-.ck-foot-btn:hover { background: rgba(10, 132, 255, 0.22); border-color: var(--accent-2); color: #fff; }
-.hero-stats { max-width: 100%; margin-top: 20px; }
+.hz-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+.ck-big-num {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.ck-stack-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  gap: 2px;
+}
+.ck-stack-bar i { display: block; height: 100%; border-radius: 999px; transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Tax tab cards */
+.tax-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.tax-card {
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: border-color 200ms ease, background 200ms ease;
+}
+.tax-card.winner {
+  background: rgba(48, 209, 88, 0.1);
+  border-color: rgba(48, 209, 88, 0.35);
+}
+html[data-theme="light"] .tax-card { background: rgba(15, 23, 42, 0.04); border-color: rgba(15, 23, 42, 0.06); }
+html[data-theme="light"] .tax-card.winner { background: rgba(48, 209, 88, 0.1); border-color: rgba(22, 163, 74, 0.35); }
+.tax-card-name { font-size: 12px; font-weight: 500; color: var(--muted); }
+.tax-card-val { font-size: 20px; font-weight: 700; letter-spacing: -0.025em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.tax-card-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.tax-banner {
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: rgba(48, 209, 88, 0.12);
+  color: #7ee797;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+html[data-theme="light"] .tax-banner { color: #15803d; }
+
+.hero-stats {
+  max-width: 100%;
+  margin-top: 22px;
+  border-radius: 18px;
+}
+.hero-stat { padding: 11px 16px; }
+.hero-stat-val { font-size: 16px; font-weight: 600; }
+.hero-stat-lbl { font-size: 11.5px; }
 .hero-bg-img {
   position: absolute;
   inset: -6%;
@@ -4108,150 +4133,166 @@ window.hydrateVoultAssets = function () {
         '<button type="button" class="chapter-dot" data-jump="pillars" title="5-Pillar Advisory"></button>' +
       '</nav>' +
 
-      /* === WEALTH OS HERO COCKPIT === */
+      /* === CLEAN IPHONE-STYLE HERO === */
       '<section id="top" class="hero">' +
         '<img class="hero-bg-img" data-still="0.18" src="" data-asset="hero" alt="" aria-hidden="true" onerror="this.style.display=\'none\'" />' +
         '<canvas id="hero-canvas"></canvas>' +
         '<div class="hero-overlay"></div>' +
-        '<div class="hero-grid-overlay" aria-hidden="true"></div>' +
         '<div class="hero-spotlight" aria-hidden="true"></div>' +
-
-        '<div class="hero-hud-row hero-fade">' +
-          '<div class="hero-hud-left">' +
-            '<span class="hud-live"><span class="hud-live-dot"></span>Engine Online</span>' +
-            '<span>India FY 2025-26</span>' +
-          '</div>' +
-          '<div class="hero-hud-right">' +
-            '<span>Mode: Local-First + Cloud Sync</span>' +
-            '<span>v2.4</span>' +
-          '</div>' +
-        '</div>' +
 
         '<div class="hero-stage-grid">' +
           '<div class="hero-content">' +
-            '<div class="kicker hero-fade"><span class="kicker-dot"></span>Private Wealth OS · India 18+</div>' +
+            '<div class="hero-eyebrow hero-fade"><span class="hero-eyebrow-dot"></span>India · 18+ · Private</div>' +
             '<h1 class="hero-title">' +
               '<span class="hero-mask"><span>Plan your</span></span>' +
               '<span class="hero-mask delay-1"><span class="slot-window"><span class="slot-track">' +
-                '<span class="gradient-text">SIP strategy</span>' +
-                '<span class="gradient-text">tax regime</span>' +
+                '<span class="gradient-text">SIPs</span>' +
+                '<span class="gradient-text">taxes</span>' +
                 '<span class="gradient-text">first car</span>' +
-                '<span class="gradient-text">safety net</span>' +
-                '<span class="gradient-text">SIP strategy</span>' +
+                '<span class="gradient-text">savings</span>' +
+                '<span class="gradient-text">SIPs</span>' +
               '</span></span></span>' +
               '<span class="hero-mask delay-1"><span>in seconds.</span></span>' +
             '</h1>' +
-            '<div class="hero-accent-rule" aria-hidden="true"></div>' +
-            '<p class="hero-sub hero-fade hero-fade-1">Interactive wealth modeling. Drag your salary — watch your <strong>entire roadmap compute live</strong>.</p>' +
+            '<p class="hero-sub hero-fade hero-fade-1">Slide your monthly salary to see your split, growth, and tax estimate right away.</p>' +
             '<div class="stage-chips hero-fade hero-fade-1" role="group" aria-label="Life stage presets">' +
-              '<button type="button" class="stage-chip" data-stage="student">Student <span class="sc-amt">₹20k</span></button>' +
-              '<button type="button" class="stage-chip" data-stage="firstjob">First Job <span class="sc-amt">₹60k</span></button>' +
-              '<button type="button" class="stage-chip" data-stage="midcareer">Mid-Career <span class="sc-amt">₹1.4L</span></button>' +
-              '<button type="button" class="stage-chip" data-stage="founder">Founder <span class="sc-amt">₹2.4L</span></button>' +
+              '<button type="button" class="stage-chip" data-stage="student">Student</button>' +
+              '<button type="button" class="stage-chip" data-stage="firstjob">First Job</button>' +
+              '<button type="button" class="stage-chip" data-stage="midcareer">Mid-Career</button>' +
+              '<button type="button" class="stage-chip" data-stage="founder">Founder</button>' +
             '</div>' +
             '<div class="btn-row hero-fade hero-fade-2">' +
-              '<a class="btn btn-primary btn-magnetic" id="hero-primary-cta" href="#/start" data-route="/start">Build My Blueprint →</a>' +
-              '<a class="btn btn-hero-glass" href="#/plan" data-route="/plan">5-Pillar Plan</a>' +
+              '<a class="btn btn-primary btn-magnetic" id="hero-primary-cta" href="#/start" data-route="/start">Build My Plan →</a>' +
+              '<a class="btn btn-hero-glass" href="#/plan" data-route="/plan">Explore Roadmap</a>' +
             '</div>' +
           '</div>' +
 
-          '<div class="hero-cockpit" id="hero-cockpit" aria-label="Interactive live blueprint preview">' +
+          '<div class="hero-cockpit" id="hero-cockpit" aria-label="Interactive wealth preview">' +
             '<div class="ck-chrome">' +
-              '<div class="ck-dots" aria-hidden="true"><span></span><span></span><span></span></div>' +
+              '<div class="ck-card-title">Wealth Preview</div>' +
               '<div class="ck-tabs" role="tablist">' +
-                '<button type="button" class="ck-tab active" data-ck-tab="blueprint" role="tab" aria-selected="true">Blueprint</button>' +
-                '<button type="button" class="ck-tab" data-ck-tab="formula" role="tab" aria-selected="false">Formula</button>' +
-                '<button type="button" class="ck-tab" data-ck-tab="json" role="tab" aria-selected="false">JSON</button>' +
+                '<button type="button" class="ck-tab active" data-ck-tab="plan" role="tab" aria-selected="true">Plan</button>' +
+                '<button type="button" class="ck-tab" data-ck-tab="growth" role="tab" aria-selected="false">Growth</button>' +
+                '<button type="button" class="ck-tab" data-ck-tab="tax" role="tab" aria-selected="false">Tax</button>' +
               '</div>' +
-              '<div class="ck-badge"><span class="hud-live-dot"></span>LIVE</div>' +
             '</div>' +
 
             '<div class="ck-body">' +
-              '<div class="ck-pane active" data-ck-pane="blueprint">' +
+              '<div class="ck-pane active" data-ck-pane="plan">' +
                 '<div>' +
                   '<div class="ck-slider-head">' +
-                    '<span class="ck-lbl">Monthly Salary</span>' +
+                    '<span class="ck-lbl">Monthly salary</span>' +
                     '<div class="ck-salary-val tabular" id="ck-sal-display">' + inr(state.salary || 75000) + '<span> / mo</span></div>' +
                   '</div>' +
                   '<input class="ck-range" id="ck-sal-slider" type="range" min="15000" max="300000" step="5000" value="' + clamp(state.salary || 75000, 15000, 300000) + '" aria-label="Monthly salary slider" />' +
                 '</div>' +
                 '<div>' +
-                  '<div class="ck-slider-head" style="margin-bottom:5px;">' +
-                    '<span class="ck-lbl">Allocation Split</span>' +
-                    '<span class="ck-lbl" id="ck-split-label" style="color:var(--gold-bright);">50 / 30 / 20</span>' +
-                  '</div>' +
                   '<div class="ck-alloc-bar">' +
                     '<i class="ck-seg-needs" id="ck-bar-needs" style="width:50%"></i>' +
-                    '<i class="ck-seg-wants" id="ck-bar-wants" style="width:30%"></i>' +
-                    '<i class="ck-seg-sip" id="ck-bar-sip" style="width:20%"></i>' +
+                    '<i class="ck-seg-wants" id="ck-bar-wants" style="width:25%"></i>' +
+                    '<i class="ck-seg-sip" id="ck-bar-sip" style="width:25%"></i>' +
+                  '</div>' +
+                  '<div class="ck-legend">' +
+                    '<span><i style="background:#64748b"></i>Needs <b id="ck-leg-needs">—</b></span>' +
+                    '<span><i style="background:#5ac8fa"></i>Wants <b id="ck-leg-wants">—</b></span>' +
+                    '<span><i style="background:#e4ba64"></i>SIP <b id="ck-leg-sip">—</b></span>' +
                   '</div>' +
                 '</div>' +
                 '<div class="ck-metrics">' +
                   '<div class="ck-metric"><div class="ck-metric-k">Monthly SIP</div><div class="ck-metric-v gold" id="ck-m-sip">—</div></div>' +
-                  '<div class="ck-metric"><div class="ck-metric-k">6m Reserve</div><div class="ck-metric-v accent-2" id="ck-m-emg">—</div></div>' +
-                  '<div class="ck-metric"><div class="ck-metric-k">10-Yr @12%</div><div class="ck-metric-v ok" id="ck-m-fv">—</div></div>' +
+                  '<div class="ck-metric"><div class="ck-metric-k">Safety Fund</div><div class="ck-metric-v accent-2" id="ck-m-emg">—</div></div>' +
+                  '<div class="ck-metric"><div class="ck-metric-k">In 10 Years</div><div class="ck-metric-v ok" id="ck-m-fv">—</div></div>' +
                 '</div>' +
                 '<div class="ck-chart-wrap">' +
                   '<div class="ck-chart-top">' +
-                    '<span class="ck-lbl">Compounding Trajectory</span>' +
-                    '<span class="tabular" id="ck-chart-badge" style="color:var(--gold-bright);font-weight:700;">—</span>' +
+                    '<span class="ck-lbl">Estimated growth · 12% p.a.</span>' +
+                    '<span class="tabular" id="ck-chart-badge" style="color:var(--gold-bright);font-weight:600;">—</span>' +
                   '</div>' +
-                  '<svg class="ck-chart-svg" viewBox="0 0 320 92" preserveAspectRatio="none">' +
+                  '<svg class="ck-chart-svg" viewBox="0 0 320 82" preserveAspectRatio="none">' +
                     '<defs>' +
                       '<linearGradient id="ckCurveGrad" x1="0%" y1="0%" x2="100%" y2="0%">' +
                         '<stop offset="0%" stop-color="#0a84ff"/>' +
-                        '<stop offset="55%" stop-color="#5ac8fa"/>' +
+                        '<stop offset="60%" stop-color="#5ac8fa"/>' +
                         '<stop offset="100%" stop-color="#e4ba64"/>' +
                       '</linearGradient>' +
                       '<linearGradient id="ckAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">' +
-                        '<stop offset="0%" stop-color="#0a84ff" stop-opacity="0.30"/>' +
-                        '<stop offset="100%" stop-color="#0a84ff" stop-opacity="0.0"/>' +
+                        '<stop offset="0%" stop-color="#5ac8fa" stop-opacity="0.24"/>' +
+                        '<stop offset="100%" stop-color="#5ac8fa" stop-opacity="0.0"/>' +
                       '</linearGradient>' +
                     '</defs>' +
-                    '<line x1="0" y1="84" x2="320" y2="84" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>' +
-                    '<line x1="0" y1="46" x2="320" y2="46" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 4" stroke-width="1"/>' +
                     '<path id="ck-curve-area" fill="url(#ckAreaGrad)" d=""/>' +
                     '<path id="ck-curve-line" class="ck-curve-line" d=""/>' +
-                    '<circle id="ck-tip-ring" class="ck-tip-pulse" cx="312" cy="14" r="6" fill="rgba(228,186,100,0.45)"/>' +
-                    '<circle id="ck-tip-dot" cx="312" cy="14" r="4" fill="#f6d98e" stroke="#08101c" stroke-width="1.5"/>' +
+                    '<circle id="ck-tip-ring" class="ck-tip-pulse" cx="312" cy="14" r="5.5" fill="rgba(228,186,100,0.45)"/>' +
+                    '<circle id="ck-tip-dot" cx="312" cy="14" r="3.8" fill="#f6d98e" stroke="#08101c" stroke-width="1.5"/>' +
                   '</svg>' +
-                  '<div class="ck-axis"><span>Yr 0</span><span>Yr 3</span><span>Yr 6</span><span>Yr 10</span></div>' +
+                  '<div class="ck-axis"><span>Today</span><span>5 yrs</span><span>10 yrs</span></div>' +
                 '</div>' +
               '</div>' +
 
-              '<div class="ck-pane" data-ck-pane="formula">' +
-                '<div class="ck-lbl">Exact Monthly Compounding Formula</div>' +
-                '<pre class="ck-code" id="ck-formula-code"></pre>' +
+              '<div class="ck-pane" data-ck-pane="growth">' +
+                '<div>' +
+                  '<div class="ck-lbl" style="margin-bottom:8px;">Pick a time horizon</div>' +
+                  '<div class="hz-pills" role="group" aria-label="Time horizon">' +
+                    '<button type="button" class="hz-pill" data-hz="5">5 yrs</button>' +
+                    '<button type="button" class="hz-pill active" data-hz="10">10 yrs</button>' +
+                    '<button type="button" class="hz-pill" data-hz="15">15 yrs</button>' +
+                    '<button type="button" class="hz-pill" data-hz="20">20 yrs</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div>' +
+                  '<div class="ck-lbl" id="ck-g-label">Estimated value in 10 years</div>' +
+                  '<div class="ck-big-num" id="ck-g-total">—</div>' +
+                '</div>' +
+                '<div>' +
+                  '<div class="ck-stack-bar">' +
+                    '<i id="ck-g-bar-inv" style="width:50%;background:#0a84ff"></i>' +
+                    '<i id="ck-g-bar-ret" style="width:50%;background:linear-gradient(90deg,#30d158,#e4ba64)"></i>' +
+                  '</div>' +
+                  '<div class="ck-legend">' +
+                    '<span><i style="background:#0a84ff"></i>Your money <b id="ck-g-inv-lbl">—</b></span>' +
+                    '<span><i style="background:#30d158"></i>Returns <b id="ck-g-ret-lbl">—</b></span>' +
+                  '</div>' +
+                '</div>' +
                 '<div class="ck-metrics">' +
-                  '<div class="ck-metric"><div class="ck-metric-k">Invested</div><div class="ck-metric-v accent-2" id="ck-f-inv">—</div></div>' +
-                  '<div class="ck-metric"><div class="ck-metric-k">Est. Gain</div><div class="ck-metric-v ok" id="ck-f-gain">—</div></div>' +
-                  '<div class="ck-metric"><div class="ck-metric-k">Multiplier</div><div class="ck-metric-v gold" id="ck-f-mult">—</div></div>' +
+                  '<div class="ck-metric"><div class="ck-metric-k">Invested</div><div class="ck-metric-v accent-2" id="ck-g-inv">—</div></div>' +
+                  '<div class="ck-metric"><div class="ck-metric-k">Est. Returns</div><div class="ck-metric-v ok" id="ck-g-ret">—</div></div>' +
+                  '<div class="ck-metric"><div class="ck-metric-k">Multiple</div><div class="ck-metric-v gold" id="ck-g-mult">—</div></div>' +
                 '</div>' +
               '</div>' +
 
-              '<div class="ck-pane" data-ck-pane="json">' +
-                '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-                  '<span class="ck-lbl">voult.blueprint.json</span>' +
-                  '<button type="button" class="ck-foot-btn" id="ck-copy-json">Copy JSON</button>' +
+              '<div class="ck-pane" data-ck-pane="tax">' +
+                '<div class="ck-slider-head" style="margin-bottom:0;">' +
+                  '<span class="ck-lbl">FY 2025-26 estimate</span>' +
+                  '<span class="ck-lbl" id="ck-t-annual" style="color:var(--text);font-weight:600;">—</span>' +
                 '</div>' +
-                '<pre class="ck-code" id="ck-json-code"></pre>' +
+                '<div class="tax-grid">' +
+                  '<div class="tax-card" id="ck-t-new-card">' +
+                    '<div class="tax-card-name">New Regime</div>' +
+                    '<div class="tax-card-val" id="ck-t-new">—</div>' +
+                    '<div class="tax-card-sub">₹75k std deduction</div>' +
+                  '</div>' +
+                  '<div class="tax-card" id="ck-t-old-card">' +
+                    '<div class="tax-card-name">Old Regime</div>' +
+                    '<div class="tax-card-val" id="ck-t-old">—</div>' +
+                    '<div class="tax-card-sub">₹50k + ₹1.5L 80C</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="tax-banner" id="ck-t-banner">—</div>' +
+                '<div class="ck-metric" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;">' +
+                  '<span class="ck-metric-k" style="font-size:12.5px;">Est. monthly take-home</span>' +
+                  '<span class="ck-metric-v ok" style="font-size:18px;margin:0;" id="ck-t-takehome">—</span>' +
+                '</div>' +
               '</div>' +
-            '</div>' +
-
-            '<div class="ck-foot">' +
-              '<span id="ck-foot-stage">profile: ' + esc(state.profession || 'Tech/IT') + '</span>' +
-              '<button type="button" class="ck-foot-btn" id="ck-cmd-btn">Jump ⌘K</button>' +
             '</div>' +
           '</div>' +
         '</div>' +
 
         '<div class="hero-stats">' +
-          '<div class="hero-stat"><div class="hero-stat-val accent-2 tabular" data-hero-tick="4" data-tick-suffix=" Inputs">4 Inputs</div><div class="hero-stat-lbl">Instant blueprint</div></div>' +
-          '<div class="hero-stat"><div class="hero-stat-val gold tabular" data-hero-tick="5" data-tick-suffix=" Pillars">5 Pillars</div><div class="hero-stat-lbl">Full roadmap</div></div>' +
-          '<div class="hero-stat"><div class="hero-stat-val ok tabular" data-hero-tick="100" data-tick-suffix="% Private">100% Private</div><div class="hero-stat-lbl">No PINs or OTPs</div></div>' +
-          '<div class="hero-stat"><div class="hero-stat-val tabular" data-hero-tick="12" data-tick-suffix="% Model">12% Model</div><div class="hero-stat-lbl">Est. SIP growth</div></div>' +
+          '<div class="hero-stat"><div class="hero-stat-val accent-2 tabular" data-hero-tick="4" data-tick-suffix=" inputs">4 inputs</div><div class="hero-stat-lbl">Quick setup</div></div>' +
+          '<div class="hero-stat"><div class="hero-stat-val gold tabular" data-hero-tick="5" data-tick-suffix=" pillars">5 pillars</div><div class="hero-stat-lbl">Full roadmap</div></div>' +
+          '<div class="hero-stat"><div class="hero-stat-val ok tabular" data-hero-tick="100" data-tick-suffix="% private">100% private</div><div class="hero-stat-lbl">No PINs or OTPs</div></div>' +
+          '<div class="hero-stat"><div class="hero-stat-val tabular">Live news</div><div class="hero-stat-lbl">India markets</div></div>' +
         '</div>' +
-        '<div class="scroll-cue"><span class="scroll-cue-mouse"></span><span>Scroll</span></div>' +
       '</section>' +
 
       /* === SCROLL-SCRUBBED HORIZONTAL MARQUEE === */
@@ -5318,6 +5359,39 @@ window.hydrateVoultAssets = function () {
     return inr(Math.round(n));
   }
 
+  function calcTaxFY2526(annualGross) {
+    // New Regime FY 2025-26 (salaried ₹75k standard deduction, ₹12L 87A rebate + marginal relief)
+    var newTaxable = Math.max(0, annualGross - 75000);
+    var newTax = 0;
+    if (newTaxable > 1200000) {
+      var slabsNew = [
+        [400000, 0], [800000, 0.05], [1200000, 0.10],
+        [1600000, 0.15], [2000000, 0.20], [2400000, 0.25], [Infinity, 0.30]
+      ];
+      var prev = 0;
+      for (var i = 0; i < slabsNew.length; i++) {
+        var cap = slabsNew[i][0], rate = slabsNew[i][1];
+        if (newTaxable > prev) newTax += (Math.min(newTaxable, cap) - prev) * rate;
+        prev = cap;
+      }
+      // Marginal relief just above ₹12L taxable
+      var excess = newTaxable - 1200000;
+      if (newTax > excess) newTax = excess;
+    }
+    newTax = Math.round(newTax * 1.04);
+
+    // Old Regime (₹50k standard deduction + illustrative ₹1.5L 80C)
+    var oldTaxable = Math.max(0, annualGross - 50000 - 150000);
+    var oldTax = 0;
+    if (oldTaxable > 500000) {
+      if (oldTaxable > 250000) oldTax += Math.min(oldTaxable - 250000, 250000) * 0.05;
+      if (oldTaxable > 500000) oldTax += Math.min(oldTaxable - 500000, 500000) * 0.20;
+      if (oldTaxable > 1000000) oldTax += (oldTaxable - 1000000) * 0.30;
+    }
+    oldTax = Math.round(oldTax * 1.04);
+    return { newTax: newTax, oldTax: oldTax };
+  }
+
   function initHeroCockpit() {
     var hero = document.getElementById('top');
     var cockpit = document.getElementById('hero-cockpit');
@@ -5327,10 +5401,12 @@ window.hydrateVoultAssets = function () {
 
     var slider = document.getElementById('ck-sal-slider');
     var salDisplay = document.getElementById('ck-sal-display');
-    var splitLabel = document.getElementById('ck-split-label');
     var barNeeds = document.getElementById('ck-bar-needs');
     var barWants = document.getElementById('ck-bar-wants');
     var barSip = document.getElementById('ck-bar-sip');
+    var legNeeds = document.getElementById('ck-leg-needs');
+    var legWants = document.getElementById('ck-leg-wants');
+    var legSip = document.getElementById('ck-leg-sip');
     var mSip = document.getElementById('ck-m-sip');
     var mEmg = document.getElementById('ck-m-emg');
     var mFv = document.getElementById('ck-m-fv');
@@ -5339,23 +5415,32 @@ window.hydrateVoultAssets = function () {
     var curveArea = document.getElementById('ck-curve-area');
     var tipDot = document.getElementById('ck-tip-dot');
     var tipRing = document.getElementById('ck-tip-ring');
-    var formulaCode = document.getElementById('ck-formula-code');
-    var fInv = document.getElementById('ck-f-inv');
-    var fGain = document.getElementById('ck-f-gain');
-    var fMult = document.getElementById('ck-f-mult');
-    var jsonCode = document.getElementById('ck-json-code');
-    var footStage = document.getElementById('ck-foot-stage');
+    var gLabel = document.getElementById('ck-g-label');
+    var gTotal = document.getElementById('ck-g-total');
+    var gBarInv = document.getElementById('ck-g-bar-inv');
+    var gBarRet = document.getElementById('ck-g-bar-ret');
+    var gInvLbl = document.getElementById('ck-g-inv-lbl');
+    var gRetLbl = document.getElementById('ck-g-ret-lbl');
+    var gInv = document.getElementById('ck-g-inv');
+    var gRet = document.getElementById('ck-g-ret');
+    var gMult = document.getElementById('ck-g-mult');
+    var tAnnual = document.getElementById('ck-t-annual');
+    var tNew = document.getElementById('ck-t-new');
+    var tOld = document.getElementById('ck-t-old');
+    var tNewCard = document.getElementById('ck-t-new-card');
+    var tOldCard = document.getElementById('ck-t-old-card');
+    var tBanner = document.getElementById('ck-t-banner');
+    var tTakehome = document.getElementById('ck-t-takehome');
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     var STAGES = {
-      student:   { age: 20, prof: 'Student/Intern', salary: 20000,  needs: 55, wants: 25, sip: 20, mode: 'balanced' },
-      firstjob:  { age: 23, prof: 'Tech/IT',        salary: 60000,  needs: 50, wants: 25, sip: 25, mode: 'balanced' },
-      midcareer: { age: 31, prof: 'Finance',        salary: 140000, needs: 45, wants: 20, sip: 35, mode: 'growth' },
-      founder:   { age: 34, prof: 'Business',       salary: 240000, needs: 35, wants: 20, sip: 45, mode: 'growth' }
+      student:   { age: 20, prof: 'Student/Intern', salary: 20000,  mode: 'balanced' },
+      firstjob:  { age: 23, prof: 'Tech/IT',        salary: 60000,  mode: 'balanced' },
+      midcareer: { age: 31, prof: 'Finance',        salary: 140000, mode: 'growth' },
+      founder:   { age: 34, prof: 'Business',       salary: 240000, mode: 'growth' }
     };
-    var activeStage = 'firstjob';
     var animSalary = clamp(Number(state.salary) || 75000, 15000, 300000);
-    var latestJson = '';
+    var horizonYrs = 10;
     var salRaf = null;
 
     function calcFv(pmt, months) {
@@ -5373,82 +5458,78 @@ window.hydrateVoultAssets = function () {
     function renderCockpit(sal, isInitial) {
       var sp = getSplit(sal);
       var needsAmt = Math.round(sal * sp.needs / 100);
+      var wantsAmt = Math.round(sal * sp.wants / 100);
       var sipAmt = Math.round(sal * sp.sip / 100);
       var emgAmt = needsAmt * 6;
       var fv10 = calcFv(sipAmt, 120);
-      var invested = sipAmt * 120;
-      var gain = fv10 - invested;
-      var mult = invested > 0 ? (fv10 / invested).toFixed(2) : '1.00';
       var pct = ((sal - 15000) / (300000 - 15000)) * 100;
 
       if (slider) slider.style.setProperty('--pct', pct.toFixed(1) + '%');
       if (salDisplay) salDisplay.innerHTML = inr(sal) + '<span> / mo</span>';
-      if (splitLabel) splitLabel.textContent = sp.needs + ' / ' + sp.wants + ' / ' + sp.sip;
       if (barNeeds) barNeeds.style.width = sp.needs + '%';
       if (barWants) barWants.style.width = sp.wants + '%';
       if (barSip) barSip.style.width = sp.sip + '%';
+      if (legNeeds) legNeeds.textContent = fmtCompactInr(needsAmt);
+      if (legWants) legWants.textContent = fmtCompactInr(wantsAmt);
+      if (legSip) legSip.textContent = fmtCompactInr(sipAmt);
       if (mSip) mSip.textContent = inr(sipAmt);
       if (mEmg) mEmg.textContent = fmtCompactInr(emgAmt);
       if (mFv) mFv.textContent = fmtCompactInr(fv10);
-      if (chartBadge) chartBadge.textContent = '→ ' + fmtCompactInr(fv10) + ' in 10 yrs';
+      if (chartBadge) chartBadge.textContent = fmtCompactInr(fv10);
 
-      // Build dynamic compounding curve points (0..120 months)
-      var pts = [];
-      for (var i = 0; i <= 10; i++) {
-        var val = i === 0 ? 0 : calcFv(sipAmt, i * 12);
-        var x = 6 + (i / 10) * 306;
-        var y = 82 - (val / Math.max(1, fv10)) * 68;
-        pts.push([x, y]);
+      // Silky smooth exponential SVG curve (40 uniform steps, zero wavy Bezier bumps)
+      var steps = 40;
+      var d = '';
+      var lastX = 314, lastY = 10;
+      for (var i = 0; i <= steps; i++) {
+        var m = (i / steps) * 120;
+        var v = m === 0 ? 0 : calcFv(sipAmt, m);
+        var x = 4 + (i / steps) * 310;
+        var y = 74 - (v / Math.max(1, fv10)) * 62;
+        d += (i === 0 ? 'M' : ' L') + x.toFixed(1) + ',' + y.toFixed(1);
+        lastX = x; lastY = y;
       }
-      var d = 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
-      for (var j = 1; j < pts.length; j++) {
-        var prev = pts[j - 1], cur = pts[j];
-        var cx = ((prev[0] + cur[0]) / 2).toFixed(1);
-        d += ' C' + cx + ',' + prev[1].toFixed(1) + ' ' + cx + ',' + cur[1].toFixed(1) + ' ' + cur[0].toFixed(1) + ',' + cur[1].toFixed(1);
-      }
-      var last = pts[pts.length - 1];
       if (curveLine) {
         curveLine.setAttribute('d', d);
         if (!isInitial) curveLine.classList.add('drawn');
       }
-      if (curveArea) {
-        curveArea.setAttribute('d', d + ' L' + last[0].toFixed(1) + ',84 L6,84 Z');
-      }
-      if (tipDot) { tipDot.setAttribute('cx', last[0].toFixed(1)); tipDot.setAttribute('cy', last[1].toFixed(1)); }
-      if (tipRing) { tipRing.setAttribute('cx', last[0].toFixed(1)); tipRing.setAttribute('cy', last[1].toFixed(1)); }
+      if (curveArea) curveArea.setAttribute('d', d + ' L' + lastX.toFixed(1) + ',78 L4,78 Z');
+      if (tipDot) { tipDot.setAttribute('cx', lastX.toFixed(1)); tipDot.setAttribute('cy', lastY.toFixed(1)); }
+      if (tipRing) { tipRing.setAttribute('cx', lastX.toFixed(1)); tipRing.setAttribute('cy', lastY.toFixed(1)); }
 
-      // Formula tab (syntax highlighted)
-      if (formulaCode) {
-        formulaCode.innerHTML =
-          '<span class="tok-c">// Monthly compounding @ 12% p.a.</span>\n' +
-          '<span class="tok-k">const</span> P = <span class="tok-n">' + sipAmt + '</span>;  <span class="tok-c">// ' + inr(sipAmt) + '/mo</span>\n' +
-          '<span class="tok-k">const</span> r = <span class="tok-n">0.12</span> / <span class="tok-n">12</span>; <span class="tok-c">// 1.00% monthly</span>\n' +
-          '<span class="tok-k">const</span> n = <span class="tok-n">120</span>;        <span class="tok-c">// 10 years</span>\n\n' +
-          '<span class="tok-k">const</span> FV = P * (((1 + r) ** n - 1) / r) * (1 + r);\n' +
-          '<span class="tok-c">// =&gt; </span><span class="tok-s">"' + inr(Math.round(fv10)) + '"</span>';
-      }
-      if (fInv) fInv.textContent = fmtCompactInr(invested);
-      if (fGain) fGain.textContent = fmtCompactInr(gain);
-      if (fMult) fMult.textContent = mult + 'x';
+      // Growth tab
+      var gMonths = horizonYrs * 12;
+      var gFvVal = calcFv(sipAmt, gMonths);
+      var gInvVal = sipAmt * gMonths;
+      var gRetVal = Math.max(0, gFvVal - gInvVal);
+      var invShare = gFvVal > 0 ? Math.round((gInvVal / gFvVal) * 100) : 50;
+      if (gLabel) gLabel.textContent = 'Estimated value in ' + horizonYrs + ' years';
+      if (gTotal) gTotal.textContent = fmtCompactInr(gFvVal);
+      if (gBarInv) gBarInv.style.width = invShare + '%';
+      if (gBarRet) gBarRet.style.width = (100 - invShare) + '%';
+      if (gInvLbl) gInvLbl.textContent = invShare + '%';
+      if (gRetLbl) gRetLbl.textContent = (100 - invShare) + '%';
+      if (gInv) gInv.textContent = fmtCompactInr(gInvVal);
+      if (gRet) gRet.textContent = fmtCompactInr(gRetVal);
+      if (gMult) gMult.textContent = (gInvVal > 0 ? (gFvVal / gInvVal).toFixed(2) : '1.00') + '×';
 
-      // JSON tab (real payload preview)
-      var payload = {
-        profile: state.profession || 'Tech/IT',
-        monthlySalary: sal,
-        splitPct: { needs: sp.needs, wants: sp.wants, sip: sp.sip },
-        monthlySip: sipAmt,
-        emergency6m: emgAmt,
-        sip10YrFV: Math.round(fv10),
-        taxRegimeHint: sal * 12 > 1200000 ? 'compare_old_vs_new' : 'new_regime'
-      };
-      latestJson = JSON.stringify(payload, null, 2);
-      if (jsonCode) {
-        jsonCode.innerHTML = esc(latestJson)
-          .replace(/&quot;([^&]+)&quot;:/g, '<span class="tok-k">&quot;$1&quot;</span>:')
-          .replace(/: &quot;([^&]+)&quot;/g, ': <span class="tok-s">&quot;$1&quot;</span>')
-          .replace(/: (\d+)/g, ': <span class="tok-n">$1</span>');
+      // Tax tab (FY 2025-26)
+      var annual = sal * 12;
+      var tax = calcTaxFY2526(annual);
+      var bestTax = Math.min(tax.newTax, tax.oldTax);
+      var newWins = tax.newTax <= tax.oldTax;
+      var diff = Math.abs(tax.oldTax - tax.newTax);
+      if (tAnnual) tAnnual.textContent = fmtCompactInr(annual) + ' / yr';
+      if (tNew) tNew.textContent = tax.newTax === 0 ? '₹0' : inr(tax.newTax);
+      if (tOld) tOld.textContent = tax.oldTax === 0 ? '₹0' : inr(tax.oldTax);
+      if (tNewCard) tNewCard.classList.toggle('winner', newWins);
+      if (tOldCard) tOldCard.classList.toggle('winner', !newWins);
+      if (tBanner) {
+        if (bestTax === 0) tBanner.textContent = 'Tax-free under New Regime rebate';
+        else if (diff === 0) tBanner.textContent = 'Both regimes estimate the same tax';
+        else tBanner.textContent = (newWins ? 'New Regime' : 'Old Regime') + ' saves ' + inr(diff) + ' per year';
       }
-      if (footStage) footStage.textContent = 'profile: ' + (state.profession || 'Tech/IT');
+      if (tTakehome) tTakehome.textContent = inr(Math.round((annual - bestTax) / 12)) + ' / mo';
     }
 
     function tweenSalary(target) {
@@ -5491,10 +5572,8 @@ window.hydrateVoultAssets = function () {
     // Life-stage chips
     document.querySelectorAll('.stage-chip[data-stage]').forEach(function (chip) {
       chip.addEventListener('click', function () {
-        var key = chip.getAttribute('data-stage');
-        var cfg = STAGES[key];
+        var cfg = STAGES[chip.getAttribute('data-stage')];
         if (!cfg) return;
-        activeStage = key;
         document.querySelectorAll('.stage-chip').forEach(function (c) { c.classList.toggle('active', c === chip); });
         state.age = cfg.age;
         state.profession = cfg.prof;
@@ -5506,7 +5585,16 @@ window.hydrateVoultAssets = function () {
       });
     });
 
-    // Cockpit tabs (Blueprint | Formula | JSON)
+    // Horizon pills (Growth tab)
+    cockpit.querySelectorAll('.hz-pill').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        horizonYrs = Number(btn.getAttribute('data-hz')) || 10;
+        cockpit.querySelectorAll('.hz-pill').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        renderCockpit(animSalary, false);
+      });
+    });
+
+    // iOS segmented tabs (Plan | Growth | Tax)
     cockpit.querySelectorAll('.ck-tab').forEach(function (tab) {
       tab.addEventListener('click', function () {
         var target = tab.getAttribute('data-ck-tab');
@@ -5521,29 +5609,7 @@ window.hydrateVoultAssets = function () {
       });
     });
 
-    // Copy JSON button
-    var copyBtn = document.getElementById('ck-copy-json');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function () {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(latestJson).then(function () {
-            copyBtn.textContent = 'Copied ✓';
-            setTimeout(function () { copyBtn.textContent = 'Copy JSON'; }, 1400);
-          }).catch(function () {});
-        }
-      });
-    }
-
-    // Jump ⌘K button
-    var cmdJump = document.getElementById('ck-cmd-btn');
-    if (cmdJump) {
-      cmdJump.addEventListener('click', function () {
-        var trigger = document.getElementById('cmd-open');
-        if (trigger) trigger.click();
-      });
-    }
-
-    // Animated bottom ticker strip (runs once per route visit)
+    // Animated bottom ticker strip
     function startHeroTickers() {
       document.querySelectorAll('[data-hero-tick]').forEach(function (el) {
         var target = Number(el.getAttribute('data-hero-tick'));
@@ -5552,7 +5618,7 @@ window.hydrateVoultAssets = function () {
         var st = null;
         function tick(ts) {
           if (!st) st = ts;
-          var p = Math.min(1, (ts - st) / 900);
+          var p = Math.min(1, (ts - st) / 860);
           var e = 1 - Math.pow(1 - p, 3);
           el.textContent = Math.round(target * e) + suffix;
           if (p < 1) requestAnimationFrame(tick);
@@ -5561,20 +5627,15 @@ window.hydrateVoultAssets = function () {
         requestAnimationFrame(tick);
       });
     }
-    if (document.body.classList.contains('intro-active')) {
-      setTimeout(startHeroTickers, 2150);
-    } else {
-      setTimeout(startHeroTickers, 520);
-    }
+    if (document.body.classList.contains('intro-active')) setTimeout(startHeroTickers, 2150);
+    else setTimeout(startHeroTickers, 480);
 
     // Magnetic primary CTA + click ripple
     var cta = document.getElementById('hero-primary-cta');
     if (cta && !reduced) {
       cta.addEventListener('mousemove', function (e) {
         var r = cta.getBoundingClientRect();
-        var mx = (e.clientX - (r.left + r.width / 2)) * 0.22;
-        var my = (e.clientY - (r.top + r.height / 2)) * 0.26;
-        cta.style.transform = 'translate3d(' + mx.toFixed(1) + 'px, ' + my.toFixed(1) + 'px, 0)';
+        cta.style.transform = 'translate3d(' + ((e.clientX - (r.left + r.width / 2)) * 0.2).toFixed(1) + 'px, ' + ((e.clientY - (r.top + r.height / 2)) * 0.24).toFixed(1) + 'px, 0)';
       });
       cta.addEventListener('mouseleave', function () { cta.style.transform = ''; });
       cta.addEventListener('click', function (e) {
@@ -5590,29 +5651,25 @@ window.hydrateVoultAssets = function () {
       });
     }
 
-    // Smooth 3D cursor parallax depth + spotlight tracking
+    // Gentle 3D cursor parallax depth
     if (!reduced) {
       var bgImg = hero.querySelector('.hero-bg-img');
       var tx = 0, ty = 0, cx = 0, cy = 0, hovering = false, pRaf = null;
       function updateParallax() {
         cx += (tx - cx) * 0.1;
         cy += (ty - cy) * 0.1;
-        cockpit.style.transform = 'perspective(1100px) rotateY(' + (cx * 5.2).toFixed(2) + 'deg) rotateX(' + (-cy * 4.2).toFixed(2) + 'deg)';
-        if (bgImg) bgImg.style.transform = 'translate3d(' + (-cx * 11).toFixed(1) + 'px, ' + (-cy * 9).toFixed(1) + 'px, 0) scale(1.03)';
-        if (hovering || Math.abs(tx - cx) > 0.004 || Math.abs(ty - cy) > 0.004) {
-          pRaf = requestAnimationFrame(updateParallax);
-        } else {
-          pRaf = null;
-          cockpit.style.transform = '';
-        }
+        cockpit.style.transform = 'perspective(1100px) rotateY(' + (cx * 4.2).toFixed(2) + 'deg) rotateX(' + (-cy * 3.4).toFixed(2) + 'deg)';
+        if (bgImg) bgImg.style.transform = 'translate3d(' + (-cx * 9).toFixed(1) + 'px, ' + (-cy * 7).toFixed(1) + 'px, 0) scale(1.03)';
+        if (hovering || Math.abs(tx - cx) > 0.004 || Math.abs(ty - cy) > 0.004) pRaf = requestAnimationFrame(updateParallax);
+        else { pRaf = null; cockpit.style.transform = ''; }
       }
       hero.addEventListener('mousemove', function (e) {
         var r = hero.getBoundingClientRect();
-        var nx = ((e.clientX - r.left) / r.width) * 2 - 1;
-        var ny = ((e.clientY - r.top) / r.height) * 2 - 1;
         hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
         hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
-        tx = nx; ty = ny; hovering = true;
+        tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+        ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+        hovering = true;
         if (!pRaf) pRaf = requestAnimationFrame(updateParallax);
       }, { passive: true });
       hero.addEventListener('mouseleave', function () {
