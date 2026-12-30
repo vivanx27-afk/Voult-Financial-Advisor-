@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="vBg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B2247"/>
+      <stop offset="55%" stop-color="#071122"/>
+      <stop offset="100%" stop-color="#191614"/>
+    </linearGradient>
+    <linearGradient id="vRim" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5AC8FA"/>
+      <stop offset="48%" stop-color="#0A84FF"/>
+      <stop offset="100%" stop-color="#E4BA64"/>
+    </linearGradient>
+    <linearGradient id="vLeft" x1="18" y1="22" x2="32" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#64C8FF"/>
+    </linearGradient>
+    <linearGradient id="vRight" x1="32" y1="48" x2="46" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A84FF"/>
+      <stop offset="42%" stop-color="#F6D98E"/>
+      <stop offset="100%" stop-color="#E4BA64"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 4 L52 14 C55.5 15.8 58 19.3 58 23.2 V37.5 C58 47.6 46.8 55.2 32 60 C17.2 55.2 6 47.6 6 37.5 V23.2 C6 19.3 8.5 15.8 12 14 L32 4 Z" fill="url(#vBg)" stroke="url(#vRim)" stroke-width="2.6"/>
+  <path d="M32 9.5 L48.5 17.8 C50.8 19 52.3 21.4 52.3 24 V36.2 C52.3 43.8 43.4 50 32 54 C20.6 50 11.7 43.8 11.7 36.2 V24 C11.7 21.4 13.2 19 15.5 17.8 L32 9.5 Z" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+  <path d="M32 14.5 L34.7 17.8 L32 21.1 L29.3 17.8 Z" fill="#F6D98E"/>
+  <path d="M20 24.5 L32 46.8" stroke="url(#vLeft)" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M32 46.8 L44 24.5" stroke="url(#vRight)" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M21 29.2 H43" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.95"/>
+  <path d="M23.8 34.8 H40.2" stroke="#F6D98E" stroke-width="2.4" stroke-linecap="round" opacity="0.92"/>
+</svg>

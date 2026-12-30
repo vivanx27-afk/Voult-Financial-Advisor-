@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Voult — Precision Budgeting, Money Education &amp; Wealth Planning (India 18+)</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -239,16 +241,43 @@ html[data-theme="light"] body::after { opacity: 0.016; }
   cursor: pointer;
 }
 .brand-badge {
-  width: 29px;
-  height: 29px;
-  border-radius: 10px;
-  background: linear-gradient(145deg, var(--accent) 0%, #0058c4 65%, var(--gold) 150%);
-  color: #fff;
+  position: relative;
+  width: 34px;
+  height: 34px;
   display: grid;
   place-items: center;
-  font-size: 14px;
-  font-weight: 700;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.42), 0 6px 18px rgba(10, 132, 255, 0.42);
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: transparent;
+  filter: drop-shadow(0 4px 14px rgba(10, 132, 255, 0.38));
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), filter 280ms ease;
+}
+.brand-badge svg { width: 34px; height: 34px; display: block; }
+.brand:hover .brand-badge {
+  transform: scale(1.09) rotate(-3deg);
+  filter: drop-shadow(0 6px 20px rgba(90, 200, 250, 0.58)) drop-shadow(0 0 12px rgba(228, 186, 100, 0.36));
+}
+.brand-badge.docked::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 14px;
+  border: 2px solid rgba(228, 186, 100, 0.9);
+  box-shadow: 0 0 24px rgba(10, 132, 255, 0.8), 0 0 16px rgba(228, 186, 100, 0.65);
+  pointer-events: none;
+  animation: dockRingBurst 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes dockRingBurst {
+  0% { opacity: 1; transform: scale(0.72); }
+  100% { opacity: 0; transform: scale(1.85); }
+}
+.brand-badge.docked {
+  animation: dockBounce 520ms cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+@keyframes dockBounce {
+  0% { transform: scale(0.88); }
+  45% { transform: scale(1.16); }
+  100% { transform: scale(1); }
 }
 .brand-tag {
   font-size: 10.5px;
@@ -1379,11 +1408,99 @@ footer {
   100% { left: 135%; }
 }
 
+/* Subtle floating life on hero pills & traveling spark on accent rule */
+.hero-accent-rule {
+  position: relative;
+  overflow: visible;
+}
+.hero-accent-rule::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff6da;
+  box-shadow: 0 0 12px var(--gold-bright), 0 0 22px var(--accent-2);
+  transform: translate(-50%, -50%);
+  animation: ruleSparkGlide 3.4s cubic-bezier(0.45, 0, 0.55, 1) 1.1s infinite;
+}
+@keyframes ruleSparkGlide {
+  0%, 100% { left: 2%; opacity: 0.2; transform: translate(-50%, -50%) scale(0.7); }
+  45% { left: 96%; opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+  55% { left: 96%; opacity: 0.9; transform: translate(-50%, -50%) scale(0.95); }
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(125deg, rgba(90, 200, 250, 0.36) 0%, transparent 28%, transparent 70%, rgba(228, 186, 100, 0.34) 100%);
+  background-size: 260% 260%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 4;
+  animation: heroBorderSweep 8s ease-in-out infinite;
+}
+@keyframes heroBorderSweep {
+  0%, 100% { background-position: 0% 50%; opacity: 0.72; }
+  50% { background-position: 100% 50%; opacity: 1; }
+}
+
+.hero-pill {
+  animation: heroPillIn 580ms cubic-bezier(0.22, 1, 0.36, 1) both, heroPillFloat 5.2s ease-in-out infinite;
+}
+.hero-pill:nth-child(1) { animation-delay: 420ms, 1.3s; }
+.hero-pill:nth-child(2) { animation-delay: 490ms, 1.9s; }
+.hero-pill:nth-child(3) { animation-delay: 560ms, 2.5s; }
+.hero-pill:nth-child(4) { animation-delay: 630ms, 3.1s; }
+@keyframes heroPillFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* Navbar cascade reveal once flying symbol docks */
+body.intro-active .brand-badge { opacity: 0; }
+body.intro-active .brand > span:not(.brand-badge),
+body.intro-active .nav-links a,
+body.intro-active .nav-actions > * {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+}
+body.nav-docking .brand > span:not(.brand-badge),
+body.nav-docking .nav-links a,
+body.nav-docking .nav-actions > * {
+  animation: navItemIn 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+body.nav-docking .brand > span:nth-child(2) { animation-delay: 40ms; }
+body.nav-docking .brand > span:nth-child(3) { animation-delay: 90ms; }
+body.nav-docking .nav-links a:nth-child(1) { animation-delay: 80ms; }
+body.nav-docking .nav-links a:nth-child(2) { animation-delay: 120ms; }
+body.nav-docking .nav-links a:nth-child(3) { animation-delay: 160ms; }
+body.nav-docking .nav-links a:nth-child(4) { animation-delay: 200ms; }
+body.nav-docking .nav-links a:nth-child(5) { animation-delay: 240ms; }
+body.nav-docking .nav-links a:nth-child(6) { animation-delay: 280ms; }
+body.nav-docking .nav-links a:nth-child(7) { animation-delay: 320ms; }
+body.nav-docking .nav-links a:nth-child(8) { animation-delay: 360ms; }
+body.nav-docking .nav-actions > *:nth-child(1) { animation-delay: 260ms; }
+body.nav-docking .nav-actions > *:nth-child(2) { animation-delay: 320ms; }
+body.nav-docking .nav-actions > *:nth-child(3) { animation-delay: 380ms; }
+@keyframes navItemIn {
+  from { opacity: 0; transform: translate3d(0, -10px, 0) scale(0.95); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
 /* Pause hero choreography until opening intro veil finishes revealing */
 body.intro-active .hero,
 body.intro-active .hero-bg-img,
 body.intro-active .hero-mask > span,
 body.intro-active .hero-accent-rule,
+body.intro-active .hero-accent-rule::after,
 body.intro-active .hero-fade,
 body.intro-active .hero-pill,
 body.intro-active .hero-stat,
@@ -1391,87 +1508,169 @@ body.intro-active .hero .btn-primary::after {
   animation-play-state: paused !important;
 }
 
-/* Fast cinematic brand splash (once per session, ~1.15s) */
+/* Cinematic Opening Brand Stage + Flying FLIP Symbol */
 #voult-intro {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 9998;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 50% 44%, rgba(10, 132, 255, 0.22) 0%, rgba(228, 186, 100, 0.08) 28%, #020306 68%);
+  background: radial-gradient(circle at 50% 44%, rgba(10, 132, 255, 0.24) 0%, rgba(228, 186, 100, 0.10) 24%, #020308 66%);
   opacity: 1;
-  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+  cursor: pointer;
+  transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1), filter 720ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 #voult-intro.hide {
   opacity: 0;
-  transform: scale(1.03);
+  filter: blur(8px);
   pointer-events: none;
 }
-.intro-inner {
+#voult-intro.hide .intro-stage-ui {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.94);
+  transition: opacity 320ms ease, transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.intro-orbit {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.intro-orbit-1 {
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgba(90, 200, 250, 0.20);
+  animation: introOrbitSpin 9s linear infinite, introRingExpand 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.intro-orbit-1::after {
+  content: "";
+  position: absolute;
+  top: -3.5px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 16px var(--accent-2);
+}
+.intro-orbit-2 {
+  width: 340px;
+  height: 340px;
+  border: 1px dashed rgba(228, 186, 100, 0.18);
+  animation: introOrbitSpinRev 13s linear infinite, introRingExpand 1050ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+.intro-orbit-2::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 14px var(--gold-bright);
+}
+.intro-pulse-wave {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(228, 186, 100, 0.55);
+  transform: translate(-50%, -50%) scale(0.7);
+  opacity: 0;
+  pointer-events: none;
+  animation: introSonicWave 950ms cubic-bezier(0.16, 1, 0.3, 1) 620ms both;
+}
+@keyframes introSonicWave {
+  0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.75); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(3.2); }
+}
+@keyframes introOrbitSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes introOrbitSpinRev { to { transform: translate(-50%, -50%) rotate(-360deg); } }
+@keyframes introRingExpand {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.45); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.intro-particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.intro-mote {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 10px rgba(228, 186, 100, 0.85);
+  opacity: 0;
+  animation: introMoteRise 2.4s ease-out infinite;
+}
+.intro-mote.blue {
+  background: var(--accent-2);
+  box-shadow: 0 0 10px rgba(90, 200, 250, 0.85);
+}
+@keyframes introMoteRise {
+  0% { opacity: 0; transform: translateY(18px) scale(0.4); }
+  25% { opacity: 0.85; }
+  100% { opacity: 0; transform: translateY(-76px) scale(1.1); }
+}
+
+.intro-stage-ui {
+  position: fixed;
+  left: 50%;
+  top: calc(44% + 92px);
+  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
+  z-index: 9999;
+  pointer-events: none;
 }
-.intro-mark {
-  position: relative;
-  width: 86px;
-  height: 86px;
-  display: grid;
-  place-items: center;
-}
-.intro-ring {
-  position: absolute;
-  inset: 0;
-  width: 86px;
-  height: 86px;
-  transform: rotate(-90deg);
-}
-.intro-ring circle {
-  fill: none;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-dasharray: 246;
-  stroke-dashoffset: 246;
-  animation: introRingDraw 720ms cubic-bezier(0.22, 1, 0.36, 1) 40ms forwards;
-}
-@keyframes introRingDraw {
-  to { stroke-dashoffset: 0; }
-}
-.intro-rupee {
-  font-size: 36px;
+.intro-word-letters {
+  display: inline-flex;
+  font-size: 34px;
   font-weight: 700;
-  color: #ffffff;
-  text-shadow: 0 0 26px rgba(90, 200, 250, 0.72), 0 0 42px rgba(228, 186, 100, 0.38);
-  animation: introGlyphPop 560ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
-}
-@keyframes introGlyphPop {
-  from { opacity: 0; transform: scale(0.6); }
-  to { opacity: 1; transform: scale(1); }
-}
-.intro-word {
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   color: #f5f5f7;
-  animation: heroFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+}
+.intro-word-letters span {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translate3d(0, 18px, 0);
+  animation: introLetterIn 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.intro-word-letters span:nth-child(1) { animation-delay: 640ms; }
+.intro-word-letters span:nth-child(2) { animation-delay: 700ms; }
+.intro-word-letters span:nth-child(3) { animation-delay: 760ms; }
+.intro-word-letters span:nth-child(4) { animation-delay: 820ms; }
+.intro-word-letters span:nth-child(5) { animation-delay: 880ms; }
+@keyframes introLetterIn {
+  to { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0); }
 }
 .intro-tag {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--gold-bright);
-  margin-top: -10px;
-  animation: heroFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+  background: linear-gradient(90deg, var(--accent-2), var(--gold-bright));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  animation: heroFadeUp 540ms cubic-bezier(0.22, 1, 0.36, 1) 860ms both;
 }
 .intro-bar {
-  width: 112px;
+  width: 128px;
   height: 2px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
   overflow: hidden;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 .intro-bar span {
   display: block;
@@ -1479,7 +1678,66 @@ body.intro-active .hero .btn-primary::after {
   width: 100%;
   background: linear-gradient(90deg, var(--accent), var(--gold-bright));
   transform-origin: left center;
-  animation: heroRuleGrow 780ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+  animation: heroRuleGrow 1180ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+.intro-skip {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.38);
+  letter-spacing: 0.06em;
+  margin-top: 10px;
+  opacity: 0;
+  animation: fadeIn 400ms ease 500ms forwards;
+}
+
+/* The flying Voult SVG symbol — starts centered, flies straight into navbar .brand-badge */
+#intro-fly-symbol {
+  position: fixed;
+  left: 50%;
+  top: 44%;
+  width: 124px;
+  height: 124px;
+  z-index: 10001;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: center center;
+  pointer-events: none;
+  will-change: transform, filter;
+  filter: drop-shadow(0 0 34px rgba(10, 132, 255, 0.65)) drop-shadow(0 0 18px rgba(228, 186, 100, 0.42));
+}
+#intro-fly-symbol svg { width: 100%; height: 100%; display: block; overflow: visible; }
+#intro-fly-symbol .draw-shield {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: introDrawPath 720ms cubic-bezier(0.22, 1, 0.36, 1) 60ms forwards;
+}
+#intro-fly-symbol .draw-inner {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  animation: introDrawPath 640ms cubic-bezier(0.22, 1, 0.36, 1) 240ms forwards;
+}
+#intro-fly-symbol .draw-v {
+  stroke-dasharray: 42;
+  stroke-dashoffset: 42;
+  animation: introDrawPath 480ms cubic-bezier(0.16, 1, 0.3, 1) 340ms forwards;
+}
+#intro-fly-symbol .draw-bar {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: introDrawPath 420ms cubic-bezier(0.16, 1, 0.3, 1) 520ms forwards;
+}
+#intro-fly-symbol .draw-spark {
+  transform-origin: 32px 17.8px;
+  opacity: 0;
+  animation: introSparkPop 460ms cubic-bezier(0.22, 1.5, 0.36, 1) 640ms forwards;
+}
+#intro-fly-symbol .draw-fill {
+  opacity: 0;
+  animation: introFillIn 520ms ease 460ms forwards;
+}
+@keyframes introDrawPath { to { stroke-dashoffset: 0; } }
+@keyframes introFillIn { to { opacity: 1; } }
+@keyframes introSparkPop {
+  from { opacity: 0; transform: scale(0.1) rotate(-45deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
 }
 
 /* Specular diagonal light-sheen sweep on primary & gold CTAs */
@@ -1820,7 +2078,38 @@ body::after, #cursor-aura { display: none !important; }
   <div class="nav-wrap" id="nav-wrap">
     <nav class="navbar" aria-label="Primary navigation">
       <a class="brand" href="#/" data-route="/">
-        <span class="brand-badge">₹</span>
+        <span class="brand-badge" id="nav-brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="navVBg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0B2247"/>
+                <stop offset="55%" stop-color="#071122"/>
+                <stop offset="100%" stop-color="#191614"/>
+              </linearGradient>
+              <linearGradient id="navVRim" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#5AC8FA"/>
+                <stop offset="48%" stop-color="#0A84FF"/>
+                <stop offset="100%" stop-color="#E4BA64"/>
+              </linearGradient>
+              <linearGradient id="navVLeft" x1="18" y1="22" x2="32" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#64C8FF"/>
+              </linearGradient>
+              <linearGradient id="navVRight" x1="32" y1="48" x2="46" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0A84FF"/>
+                <stop offset="42%" stop-color="#F6D98E"/>
+                <stop offset="100%" stop-color="#E4BA64"/>
+              </linearGradient>
+            </defs>
+            <path d="M32 4 L52 14 C55.5 15.8 58 19.3 58 23.2 V37.5 C58 47.6 46.8 55.2 32 60 C17.2 55.2 6 47.6 6 37.5 V23.2 C6 19.3 8.5 15.8 12 14 L32 4 Z" fill="url(#navVBg)" stroke="url(#navVRim)" stroke-width="2.6"/>
+            <path d="M32 9.5 L48.5 17.8 C50.8 19 52.3 21.4 52.3 24 V36.2 C52.3 43.8 43.4 50 32 54 C20.6 50 11.7 43.8 11.7 36.2 V24 C11.7 21.4 13.2 19 15.5 17.8 L32 9.5 Z" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+            <path d="M32 14.5 L34.7 17.8 L32 21.1 L29.3 17.8 Z" fill="#F6D98E"/>
+            <path d="M20 24.5 L32 46.8" stroke="url(#navVLeft)" stroke-width="5.2" stroke-linecap="round"/>
+            <path d="M32 46.8 L44 24.5" stroke="url(#navVRight)" stroke-width="5.2" stroke-linecap="round"/>
+            <path d="M21 29.2 H43" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.95"/>
+            <path d="M23.8 34.8 H40.2" stroke="#F6D98E" stroke-width="2.4" stroke-linecap="round" opacity="0.92"/>
+          </svg>
+        </span>
         <span>Voult</span>
         <span class="brand-tag">Wealth</span>
       </a>
@@ -4610,40 +4899,151 @@ window.hydrateVoultAssets = function () {
     }
     render(true);
 
-    // One-time cinematic brand intro (~1.1s), plays once per tab session
+    // Cinematic Opening Stage + FLIP Symbol Flight straight into top-left navbar logo
     var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var introSeen = false;
-    try { introSeen = sessionStorage.getItem('voult_intro_seen') === '1'; } catch (ignore) {}
-    if (!prefersReduced && !introSeen) {
-      try { sessionStorage.setItem('voult_intro_seen', '1'); } catch (ignore) {}
+    if (!prefersReduced) {
       document.body.classList.add('intro-active');
       var intro = document.createElement('div');
       intro.id = 'voult-intro';
-      intro.setAttribute('aria-hidden', 'true');
+      intro.setAttribute('role', 'dialog');
+      intro.setAttribute('aria-label', 'Voult loading animation');
+
+      var motesHtml = '';
+      var moteCoords = [
+        [24, 34, 0.1, false], [31, 62, 0.4, true], [38, 28, 0.8, false],
+        [44, 72, 0.2, true], [52, 24, 1.0, false], [60, 68, 0.6, true],
+        [67, 36, 0.3, false], [74, 58, 0.9, true], [20, 56, 1.2, false],
+        [80, 32, 0.5, true], [48, 80, 0.7, false], [56, 18, 1.1, true]
+      ];
+      for (var mi = 0; mi < moteCoords.length; mi++) {
+        var mc = moteCoords[mi];
+        motesHtml += '<span class="intro-mote' + (mc[3] ? ' blue' : '') + '" style="left:' + mc[0] + '%;top:' + mc[1] + '%;animation-delay:' + mc[2] + 's"></span>';
+      }
+
       intro.innerHTML =
-        '<div class="intro-inner">' +
-          '<div class="intro-mark">' +
-            '<svg class="intro-ring" viewBox="0 0 86 86">' +
-              '<defs><linearGradient id="introGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
-                '<stop offset="0%" stop-color="#0a84ff"/>' +
-                '<stop offset="100%" stop-color="#e4ba64"/>' +
-              '</linearGradient></defs>' +
-              '<circle cx="43" cy="43" r="39" stroke="url(#introGrad)"/>' +
-            '</svg>' +
-            '<span class="intro-rupee">₹</span>' +
+        '<div class="intro-particles">' + motesHtml + '</div>' +
+        '<div class="intro-orbit intro-orbit-1"></div>' +
+        '<div class="intro-orbit intro-orbit-2"></div>' +
+        '<div class="intro-pulse-wave"></div>' +
+        '<div class="intro-stage-ui">' +
+          '<div class="intro-word-letters" aria-hidden="true">' +
+            '<span>V</span><span>o</span><span>u</span><span>l</span><span>t</span>' +
           '</div>' +
-          '<div class="intro-word">Voult</div>' +
-          '<div class="intro-tag">Wealth</div>' +
+          '<div class="intro-tag">Private Wealth</div>' +
           '<div class="intro-bar"><span></span></div>' +
+          '<div class="intro-skip">Click or press Esc to skip</div>' +
         '</div>';
+
+      var flySym = document.createElement('div');
+      flySym.id = 'intro-fly-symbol';
+      flySym.setAttribute('aria-hidden', 'true');
+      flySym.innerHTML =
+        '<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs>' +
+            '<linearGradient id="flyVBg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">' +
+              '<stop offset="0%" stop-color="#0B2247"/>' +
+              '<stop offset="55%" stop-color="#071122"/>' +
+              '<stop offset="100%" stop-color="#191614"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="flyVRim" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">' +
+              '<stop offset="0%" stop-color="#5AC8FA"/>' +
+              '<stop offset="48%" stop-color="#0A84FF"/>' +
+              '<stop offset="100%" stop-color="#E4BA64"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="flyVLeft" x1="18" y1="22" x2="32" y2="48" gradientUnits="userSpaceOnUse">' +
+              '<stop offset="0%" stop-color="#FFFFFF"/>' +
+              '<stop offset="100%" stop-color="#64C8FF"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="flyVRight" x1="32" y1="48" x2="46" y2="22" gradientUnits="userSpaceOnUse">' +
+              '<stop offset="0%" stop-color="#0A84FF"/>' +
+              '<stop offset="42%" stop-color="#F6D98E"/>' +
+              '<stop offset="100%" stop-color="#E4BA64"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<path class="draw-fill" d="M32 4 L52 14 C55.5 15.8 58 19.3 58 23.2 V37.5 C58 47.6 46.8 55.2 32 60 C17.2 55.2 6 47.6 6 37.5 V23.2 C6 19.3 8.5 15.8 12 14 L32 4 Z" fill="url(#flyVBg)"/>' +
+          '<path class="draw-shield" d="M32 4 L52 14 C55.5 15.8 58 19.3 58 23.2 V37.5 C58 47.6 46.8 55.2 32 60 C17.2 55.2 6 47.6 6 37.5 V23.2 C6 19.3 8.5 15.8 12 14 L32 4 Z" stroke="url(#flyVRim)" stroke-width="2.6"/>' +
+          '<path class="draw-inner" d="M32 9.5 L48.5 17.8 C50.8 19 52.3 21.4 52.3 24 V36.2 C52.3 43.8 43.4 50 32 54 C20.6 50 11.7 43.8 11.7 36.2 V24 C11.7 21.4 13.2 19 15.5 17.8 L32 9.5 Z" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>' +
+          '<path class="draw-spark" d="M32 14.5 L34.7 17.8 L32 21.1 L29.3 17.8 Z" fill="#F6D98E"/>' +
+          '<path class="draw-v" d="M20 24.5 L32 46.8" stroke="url(#flyVLeft)" stroke-width="5.2" stroke-linecap="round"/>' +
+          '<path class="draw-v" d="M32 46.8 L44 24.5" stroke="url(#flyVRight)" stroke-width="5.2" stroke-linecap="round"/>' +
+          '<path class="draw-bar" d="M21 29.2 H43" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>' +
+          '<path class="draw-bar" d="M23.8 34.8 H40.2" stroke="#F6D98E" stroke-width="2.4" stroke-linecap="round"/>' +
+        '</svg>';
+
       document.body.appendChild(intro);
-      setTimeout(function () {
+      document.body.appendChild(flySym);
+
+      var introFinished = false;
+      var flyTimer = null;
+      var revealTimer = null;
+      var dockTimer = null;
+
+      function finishIntro(skipPulse) {
+        if (introFinished) return;
+        introFinished = true;
+        if (flyTimer) clearTimeout(flyTimer);
+        if (revealTimer) clearTimeout(revealTimer);
+        if (dockTimer) clearTimeout(dockTimer);
         document.body.classList.remove('intro-active');
-        intro.classList.add('hide');
-      }, 860);
-      setTimeout(function () {
+        document.body.classList.add('nav-docking');
+        var badge = document.getElementById('nav-brand-badge');
+        if (badge) {
+          badge.style.opacity = '';
+          if (!skipPulse) {
+            badge.classList.add('docked');
+            setTimeout(function () { badge.classList.remove('docked'); }, 760);
+          }
+        }
         if (intro.parentNode) intro.parentNode.removeChild(intro);
-      }, 1500);
+        if (flySym.parentNode) flySym.parentNode.removeChild(flySym);
+        setTimeout(function () { document.body.classList.remove('nav-docking'); }, 950);
+        window.removeEventListener('keydown', onIntroKey);
+      }
+
+      function onIntroKey(e) {
+        if (e.key === 'Escape' || e.key === ' ') {
+          finishIntro(true);
+        }
+      }
+      window.addEventListener('keydown', onIntroKey);
+      intro.addEventListener('click', function () { finishIntro(true); });
+
+      // Stage 4: Launch curved FLIP flight straight into the navbar logo on the top-left
+      flyTimer = setTimeout(function () {
+        if (introFinished) return;
+        var badge = document.getElementById('nav-brand-badge');
+        intro.classList.add('hide');
+
+        if (badge && typeof flySym.animate === 'function') {
+          var sRect = flySym.getBoundingClientRect();
+          var tRect = badge.getBoundingClientRect();
+          var dx = (tRect.left + tRect.width / 2) - (sRect.left + sRect.width / 2);
+          var dy = (tRect.top + tRect.height / 2) - (sRect.top + sRect.height / 2);
+          var scale = tRect.width / sRect.width;
+          flySym.animate([
+            { transform: 'translate(-50%, -50%) translate3d(0px, 0px, 0) scale(1) rotate(0deg)', filter: 'drop-shadow(0 0 34px rgba(10, 132, 255, 0.7)) drop-shadow(0 0 18px rgba(228, 186, 100, 0.45))', offset: 0 },
+            { transform: 'translate(-50%, -50%) translate3d(' + (dx * 0.46).toFixed(1) + 'px, ' + (dy * 0.60 - 28).toFixed(1) + 'px, 0) scale(' + ((1 + scale) * 0.45).toFixed(3) + ') rotate(-9deg)', filter: 'drop-shadow(0 0 28px rgba(90, 200, 250, 0.85)) drop-shadow(0 0 22px rgba(228, 186, 100, 0.6))', offset: 0.48 },
+            { transform: 'translate(-50%, -50%) translate3d(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px, 0) scale(' + scale.toFixed(3) + ') rotate(0deg)', filter: 'drop-shadow(0 4px 14px rgba(10, 132, 255, 0.5))', offset: 1 }
+          ], {
+            duration: 780,
+            easing: 'cubic-bezier(0.76, 0, 0.24, 1)',
+            fill: 'forwards'
+          });
+        }
+
+        revealTimer = setTimeout(function () {
+          document.body.classList.remove('intro-active');
+          document.body.classList.add('nav-docking');
+          var b = document.getElementById('nav-brand-badge');
+          if (b) b.style.opacity = '0';
+        }, 420);
+
+        dockTimer = setTimeout(function () {
+          var b = document.getElementById('nav-brand-badge');
+          if (b) b.style.opacity = '';
+          finishIntro(false);
+        }, 790);
+      }, 1360);
     }
   } catch (err) {
     showError(err && err.message ? err.message : String(err));
