@@ -62,36 +62,36 @@
 }
 
 html[data-theme="light"] {
-  --bg: #f5f5f7;
-  --bg-elevated: #ececf0;
-  --surface: rgba(255, 255, 255, 0.86);
+  --bg: #edf0f6;
+  --bg-elevated: #e3e8f1;
+  --surface: rgba(255, 255, 255, 0.90);
   --surface-solid: #ffffff;
-  --surface-2: rgba(0, 0, 0, 0.036);
-  --surface-3: rgba(0, 0, 0, 0.072);
-  --text: #1d1d1f;
-  --text-soft: #3a3a3c;
-  --muted: #6e6e73;
-  --border: rgba(0, 0, 0, 0.085);
-  --border-strong: rgba(0, 0, 0, 0.17);
-  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+  --surface-2: rgba(15, 23, 42, 0.045);
+  --surface-3: rgba(15, 23, 42, 0.085);
+  --text: #111827;
+  --text-soft: #334155;
+  --muted: #64748b;
+  --border: rgba(15, 23, 42, 0.11);
+  --border-strong: rgba(15, 23, 42, 0.20);
+  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
   --accent: #0071e3;
-  --accent-2: #0077b6;
-  --gold: #a6771c;
-  --gold-bright: #c28e27;
-  --gold-soft: rgba(166, 119, 28, 0.10);
-  --accent-soft: rgba(0, 113, 227, 0.09);
-  --ok: #1b873f;
-  --ok-soft: rgba(27, 135, 63, 0.10);
-  --warn: #b25000;
-  --warn-soft: rgba(178, 80, 0, 0.10);
-  --danger: #d70015;
-  --danger-soft: rgba(215, 0, 21, 0.09);
-  --nav-bg: rgba(255, 255, 255, 0.78);
-  --nav-bg-solid: rgba(255, 255, 255, 0.94);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.09);
-  --shadow-glow: 0 16px 38px rgba(0, 113, 227, 0.10);
-  --hero-scrim: linear-gradient(96deg, rgba(245,245,247,0.96) 0%, rgba(245,245,247,0.82) 45%, rgba(245,245,247,0.18) 84%, rgba(245,245,247,0.52) 100%);
-  --page-scrim: linear-gradient(180deg, rgba(245,245,247,0.72) 0%, rgba(245,245,247,0.94) 80%, #f5f5f7 100%);
+  --accent-2: #0284c7;
+  --gold: #9a6c12;
+  --gold-bright: #b88218;
+  --gold-soft: rgba(184, 130, 24, 0.12);
+  --accent-soft: rgba(0, 113, 227, 0.10);
+  --ok: #15803d;
+  --ok-soft: rgba(21, 128, 61, 0.11);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.11);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.10);
+  --nav-bg: rgba(255, 255, 255, 0.82);
+  --nav-bg-solid: rgba(255, 255, 255, 0.95);
+  --shadow-lg: 0 22px 54px rgba(15, 23, 42, 0.11);
+  --shadow-glow: 0 14px 34px rgba(0, 113, 227, 0.13);
+  --hero-scrim: linear-gradient(96deg, rgba(237,240,246,0.88) 0%, rgba(237,240,246,0.54) 48%, rgba(237,240,246,0.12) 84%, rgba(237,240,246,0.28) 100%);
+  --page-scrim: linear-gradient(180deg, rgba(15,23,42,0.44) 0%, rgba(15,23,42,0.68) 78%, rgba(15,23,42,0.80) 100%);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -936,7 +936,7 @@ html[data-theme="light"] .tax-banner { color: #15803d; }
   pointer-events: none;
   animation: heroBgSettle 1900ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-html[data-theme="light"] .hero-bg-img { opacity: 0.24; filter: brightness(1.12); }
+html[data-theme="light"] .hero-bg-img { opacity: 0.62; filter: saturate(1.16) contrast(1.06); }
 #hero-canvas {
   position: absolute;
   inset: 0;
@@ -1245,7 +1245,7 @@ html[data-theme="light"] .hero-stat:not(:last-child)::after { background: rgba(1
   pointer-events: none;
   will-change: transform;
 }
-html[data-theme="light"] .section-band-bg { opacity: 0.11; }
+html[data-theme="light"] .section-band-bg { opacity: 0.34; filter: saturate(1.08); }
 .section-band-scrim {
   position: absolute;
   inset: 0;
@@ -1254,7 +1254,7 @@ html[data-theme="light"] .section-band-bg { opacity: 0.11; }
   pointer-events: none;
 }
 html[data-theme="light"] .section-band-scrim {
-  background: linear-gradient(180deg, rgba(245,245,247,0.68) 0%, rgba(245,245,247,0.92) 100%);
+  background: linear-gradient(180deg, rgba(237,240,246,0.78) 0%, rgba(237,240,246,0.88) 100%);
 }
 .section-band-inner { position: relative; z-index: 2; }
 
@@ -1280,7 +1280,14 @@ html[data-theme="light"] .section-band-scrim {
   pointer-events: none;
   will-change: transform;
 }
-html[data-theme="light"] .page-banner-img { opacity: 0.16; }
+html[data-theme="light"] .page-banner-img { opacity: 0.56; filter: saturate(1.1); }
+html[data-theme="light"] .page-banner .page-banner-content,
+html[data-theme="light"] .page-banner .page-banner-content h1,
+html[data-theme="light"] .page-banner .page-banner-content p { color: #ffffff; }
+html[data-theme="light"] .page-banner .page-banner-content p { color: rgba(255, 255, 255, 0.86); }
+html[data-theme="light"] .page-banner .label.accent { color: #7dd3fc; }
+html[data-theme="light"] .page-banner .label.gold { color: #f6d98e; }
+html[data-theme="light"] .page-banner .label.ok { color: #86efac; }
 .page-banner-scrim {
   position: absolute;
   inset: 0;
@@ -2783,7 +2790,7 @@ html[data-theme="light"] .mkt-stats { border-top-color: rgba(15, 23, 42, 0.08); 
   background: #030408;
   margin-bottom: 18px;
 }
-html[data-theme="light"] .hero { background: #f2f4f8; }
+html[data-theme="light"] .hero { background: linear-gradient(135deg, #eef2f8 0%, #e1e8f4 54%, #efe8d8 100%); }
 .hero::before { display: none !important; }
 .hero-overlay {
   background:
@@ -2794,9 +2801,10 @@ html[data-theme="light"] .hero { background: #f2f4f8; }
 }
 html[data-theme="light"] .hero-overlay {
   background:
-    radial-gradient(ellipse 65% 58% at 76% 44%, rgba(228, 186, 100, 0.12) 0%, transparent 60%),
-    linear-gradient(96deg, rgba(245, 245, 247, 0.95) 0%, rgba(245, 245, 247, 0.80) 48%, rgba(245, 245, 247, 0.25) 100%),
-    linear-gradient(180deg, rgba(245, 245, 247, 0.42) 0%, transparent 25%, #f5f5f7 100%) !important;
+    radial-gradient(ellipse 62% 56% at 78% 42%, rgba(228, 186, 100, 0.22) 0%, transparent 62%),
+    radial-gradient(ellipse 50% 52% at 16% 32%, rgba(10, 132, 255, 0.14) 0%, transparent 62%),
+    linear-gradient(96deg, rgba(237, 241, 248, 0.84) 0%, rgba(237, 241, 248, 0.50) 48%, rgba(237, 241, 248, 0.10) 84%, rgba(237, 241, 248, 0.24) 100%),
+    linear-gradient(180deg, rgba(237, 241, 248, 0.34) 0%, transparent 24%, transparent 74%, #edf0f6 100%) !important;
 }
 
 /* Faked 60 FPS Depth-of-Field lens vignette + soft foreground bokeh */
@@ -2808,7 +2816,17 @@ html[data-theme="light"] .hero-overlay {
   box-shadow: inset 0 0 130px 44px rgba(0, 0, 0, 0.72);
   backdrop-filter: blur(0px);
 }
-html[data-theme="light"] .hero-dof { box-shadow: inset 0 0 90px 24px rgba(245, 245, 247, 0.48); }
+html[data-theme="light"] .hero-dof { box-shadow: inset 0 0 90px 18px rgba(15, 23, 42, 0.10); }
+html[data-theme="light"] .ck-range { background: linear-gradient(90deg, var(--accent) 0%, #38bdf8 var(--pct, 21%), rgba(15,23,42,0.14) var(--pct, 21%)); }
+html[data-theme="light"] .ck-alloc-bar,
+html[data-theme="light"] .ck-stack-bar { background: rgba(15, 23, 42, 0.10); }
+html[data-theme="light"] .hz-pill { background: rgba(15, 23, 42, 0.05); border-color: rgba(15, 23, 42, 0.12); color: #334155; }
+html[data-theme="light"] .hero-cockpit { border-color: rgba(15, 23, 42, 0.12); box-shadow: 0 24px 56px rgba(15, 23, 42, 0.15), inset 0 1px 0 rgba(255,255,255,0.95); }
+html[data-theme="light"] .hero-stats { box-shadow: 0 12px 30px rgba(15, 23, 42, 0.09); border-color: rgba(15, 23, 42, 0.12); }
+html[data-theme="light"] .exploded-band { background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(0, 113, 227, 0.09), rgba(184, 130, 24, 0.06) 45%, #ffffff 84%); }
+html[data-theme="light"] .stack-item { background: rgba(255, 255, 255, 0.85); border-color: rgba(15, 23, 42, 0.10); }
+html[data-theme="light"] .mkt-panel { background: rgba(255, 255, 255, 0.92); border-color: rgba(15, 23, 42, 0.11); }
+html[data-theme="light"] .mkt-scrub-pill { background: rgba(15, 23, 42, 0.92); color: #fff; }
 .hero-bokeh {
   position: absolute;
   border-radius: 50%;
@@ -4744,7 +4762,7 @@ window.hydrateVoultAssets = function () {
                     '<span class="ck-lbl">Monthly salary</span>' +
                     '<div class="ck-salary-val tabular" id="ck-sal-display">' + inr(state.salary || 75000) + '<span> / mo</span></div>' +
                   '</div>' +
-                  '<input class="ck-range" id="ck-sal-slider" type="range" min="15000" max="300000" step="5000" value="' + clamp(state.salary || 75000, 15000, 300000) + '" aria-label="Monthly salary slider" />' +
+                  '<input class="ck-range" id="ck-sal-slider" type="range" min="15000" max="1000000" step="5000" value="' + clamp(state.salary || 75000, 15000, 1000000) + '" aria-label="Monthly salary slider" />' +
                 '</div>' +
                 '<div>' +
                   '<div class="ck-alloc-bar">' +
@@ -6389,7 +6407,7 @@ window.hydrateVoultAssets = function () {
       midcareer: { age: 31, prof: 'Finance',        salary: 140000, mode: 'growth' },
       founder:   { age: 34, prof: 'Business',       salary: 240000, mode: 'growth' }
     };
-    var animSalary = clamp(Number(state.salary) || 75000, 15000, 300000);
+    var animSalary = clamp(Number(state.salary) || 75000, 15000, 1000000);
     var horizonYrs = 10;
     var salRaf = null;
 
@@ -6412,7 +6430,7 @@ window.hydrateVoultAssets = function () {
       var sipAmt = Math.round(sal * sp.sip / 100);
       var emgAmt = needsAmt * 6;
       var fv10 = calcFv(sipAmt, 120);
-      var pct = ((sal - 15000) / (300000 - 15000)) * 100;
+      var pct = ((sal - 15000) / (1000000 - 15000)) * 100;
 
       if (slider) slider.style.setProperty('--pct', pct.toFixed(1) + '%');
       if (salDisplay) salDisplay.innerHTML = inr(sal) + '<span> / mo</span>';
