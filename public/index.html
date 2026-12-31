@@ -2,7 +2,12 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05060a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Voult" />
+  <link rel="manifest" href="/manifest.json" />
   <title>Voult — Precision Budgeting, Money Education &amp; Wealth Planning (India 18+)</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/favicon.svg" />
@@ -2433,12 +2438,12 @@ body.intro-active .hero .btn-primary::after {
 .mobile-tabbar {
   display: none;
   position: fixed;
-  left: 12px;
-  right: 12px;
-  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: max(10px, env(safe-area-inset-bottom));
   z-index: 260;
-  padding: 6px;
-  border-radius: 24px;
+  padding: 5px;
+  border-radius: 26px;
   border: 1px solid var(--border-strong);
   background: var(--nav-bg-solid);
   backdrop-filter: saturate(200%) blur(28px);
@@ -2450,22 +2455,106 @@ body.intro-active .hero .btn-primary::after {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 6px 10px;
-  border-radius: 16px;
+  justify-content: center;
+  gap: 3px;
+  flex: 1;
+  min-height: 48px;
+  padding: 6px 4px;
+  border-radius: 18px;
   text-decoration: none;
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
-  transition: color 150ms ease, background 150ms ease;
+  letter-spacing: -0.01em;
+  transition: color 150ms ease, background 150ms ease, transform 120ms ease;
 }
+.mobile-tabbar a svg { width: 20px; height: 20px; stroke-width: 1.9; }
+.mobile-tabbar a:active { transform: scale(0.92); }
 .mobile-tabbar a.active { color: var(--accent-2); background: var(--accent-soft); }
+
+/* Mobile-First Polish: Crisp touch feel, zero Safari zoom, compact phone cards */
+a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
 @media (max-width: 720px) {
   .mobile-tabbar { display: flex; }
   .nav-links { display: none; }
-  .container { padding-bottom: 108px; }
-  #back-to-top { bottom: 82px; }
-  #voult-toast { bottom: 86px; }
+  .nav-wrap { top: max(8px, env(safe-area-inset-top)); padding: 0 10px; }
+  .navbar { height: 54px; padding: 0 8px 0 12px; gap: 6px; border-radius: 999px; }
+  .brand { font-size: 16px; gap: 8px; }
+  .brand-badge, .brand-badge svg { width: 30px; height: 30px; }
+  .brand-tag { display: none; }
+  .nav-actions { gap: 6px; }
+  .cmd-trigger {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+  }
+  .cmd-trigger .cmd-label, .cmd-trigger .kbd { display: none; }
+  .cmd-trigger .cmd-icon { display: block !important; }
+  .nav-btn { height: 36px; padding: 0 12px; font-size: 13px; }
+  .container { padding: 14px 12px calc(108px + env(safe-area-inset-bottom)); }
+  footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); font-size: 12px; }
+  #back-to-top { bottom: calc(84px + env(safe-area-inset-bottom)); right: 14px; }
+  #voult-toast { bottom: calc(88px + env(safe-area-inset-bottom)); max-width: calc(100vw - 28px); }
+
+  /* Prevent iOS Safari auto-zoom on form focus */
+  input, select, textarea { font-size: 16px !important; }
+
+  /* Hero tailored like a native iPhone screen */
+  .hero { padding: 22px 18px 20px; border-radius: 26px; margin-bottom: 16px; }
+  .hero-eyebrow { font-size: 12px; margin-bottom: 10px; }
+  .hero-title { font-size: clamp(2rem, 8.8vw, 2.55rem); line-height: 1.07; }
+  .hero-sub { font-size: 14.5px; margin: 12px 0 16px; max-width: none; }
+  .stage-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0 -18px 18px;
+    padding: 0 18px 2px;
+  }
+  .stage-chips::-webkit-scrollbar { display: none; }
+  .stage-chip { flex-shrink: 0; padding: 7px 14px; font-size: 13px; }
+  .btn-row { gap: 9px; }
+  .hero .btn-row .btn { flex: 1 1 100%; justify-content: center; min-height: 46px; font-size: 15px; }
+  .hero-cockpit { border-radius: 22px; }
+  .ck-chrome { padding: 14px 14px 10px; }
+  .ck-body { padding: 4px 14px 16px; }
+  .ck-pane { min-height: 0; gap: 12px; }
+  .ck-salary-val { font-size: 24px; }
+  .ck-range { height: 6px; }
+  .ck-range::-webkit-slider-thumb { width: 26px; height: 26px; }
+  .ck-range::-moz-range-thumb { width: 26px; height: 26px; }
+  .ck-metrics { gap: 6px; }
+  .ck-metric { padding: 9px 8px; border-radius: 12px; }
+  .ck-metric-v { font-size: 13.5px; }
+  .hero-stats { margin-top: 16px; }
+  .hero-stat { padding: 10px 12px; }
+
+  /* Compact 2x2 India + US Market Cards on Phone */
+  .mkt-panel { padding: 16px 14px 14px; border-radius: 22px; }
+  .mkt-title { font-size: 17px; }
+  .mkt-sub { font-size: 12px; }
+  .mkt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; margin-bottom: 12px; }
+  .mkt-tile { padding: 10px 11px; border-radius: 15px; gap: 5px; }
+  .mkt-name { font-size: 12.5px; }
+  .mkt-exch { font-size: 10px; }
+  .mkt-spark { height: 28px; }
+  .mkt-price { font-size: 12.5px; }
+  .mkt-chg { font-size: 10.5px; padding: 2px 5px; }
+  .mkt-detail { padding: 14px 12px 12px; border-radius: 16px; }
+  .mkt-chart-box { height: 180px; }
+  .card { padding: 18px; border-radius: 22px; }
+  .page-banner { padding: 24px 20px; border-radius: 24px; }
+  .page-banner h1 { font-size: clamp(1.55rem, 7vw, 2.1rem); }
+}
+@media (max-width: 400px) {
+  .ck-metric-k { font-size: 10px; }
+  .ck-legend { font-size: 10.5px; flex-wrap: wrap; }
+  .mkt-tile-bot { flex-direction: column; align-items: flex-start; gap: 3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2730,8 +2819,9 @@ html[data-theme="light"] .mkt-stats { border-top-color: rgba(15, 23, 42, 0.08); 
         <a data-route="/news" href="#/news">News</a>
       </div>
       <div class="nav-actions">
-        <button class="cmd-trigger" id="cmd-open" type="button" aria-label="Open command palette">
-          <span>Search</span>
+        <button class="cmd-trigger" id="cmd-open" type="button" aria-label="Search &amp; quick jump">
+          <svg class="cmd-icon" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <span class="cmd-label">Search</span>
           <span class="kbd">⌘K</span>
         </button>
         <button class="nav-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" style="display:grid;place-items:center;width:34px;height:34px;padding:0;"></button>
@@ -2742,11 +2832,26 @@ html[data-theme="light"] .mkt-stats { border-top-color: rgba(15, 23, 42, 0.08); 
   <main class="container" id="app"></main>
 
   <nav class="mobile-tabbar" id="mobile-tabbar" aria-label="Mobile navigation">
-    <a data-route="/" href="#/"><span>Home</span></a>
-    <a data-route="/plan" href="#/plan"><span>Plan</span></a>
-    <a data-route="/budget" href="#/budget"><span>Budget</span></a>
-    <a data-route="/goals" href="#/goals"><span>Goals</span></a>
-    <a data-route="/news" href="#/news"><span>News</span></a>
+    <a data-route="/" href="#/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>
+      <span>Home</span>
+    </a>
+    <a data-route="/plan" href="#/plan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 15v-4"/><path d="M12 15V7"/><path d="M17 15v-6"/></svg>
+      <span>Plan</span>
+    </a>
+    <a data-route="/budget" href="#/budget">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2.5"/></svg>
+      <span>Budget</span>
+    </a>
+    <a data-route="/goals" href="#/goals">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>
+      <span>Goals</span>
+    </a>
+    <a data-route="/news" href="#/news">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l5-5 4 4 7-7"/><path d="M15 8h5v5"/></svg>
+      <span>Markets</span>
+    </a>
   </nav>
 
   <footer>
@@ -5756,8 +5861,11 @@ window.hydrateVoultAssets = function () {
               liveDeltaEl.textContent = (up ? '+' : '') + fmtMarketNum(active.change) + ' (' + (up ? '+' : '') + active.changePct.toFixed(2) + '%)';
             }
           }
+          box.addEventListener('pointerdown', function (e) { showAt(e.clientX); });
           box.addEventListener('pointermove', function (e) { showAt(e.clientX); });
           box.addEventListener('pointerleave', resetScrub);
+          box.addEventListener('pointerup', resetScrub);
+          box.addEventListener('pointercancel', resetScrub);
         }
       }
     }

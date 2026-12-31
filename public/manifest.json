@@ -1,0 +1,17 @@
+{
+  "name": "Voult — Personal Wealth",
+  "short_name": "Voult",
+  "description": "Personal wealth planning, live India & US market charts, and budgeting for India 18+.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05060a",
+  "theme_color": "#05060a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
