@@ -3749,7 +3749,12 @@ window.hydrateVoultAssets = function () {
       [2400000, 0.25],
       [Infinity, 0.30]
     ]);
-    if (newTaxable <= 1200000) newRaw = 0;
+    if (newTaxable <= 1200000) {
+      newRaw = 0;
+    } else {
+      var excessOver12L = newTaxable - 1200000;
+      if (newRaw > excessOver12L) newRaw = excessOver12L;
+    }
     var newTax = Math.round(newRaw * 1.04); // 4% cess
 
     // Old Regime (₹50k std deduction + user 80C/80D/HRA)
@@ -4912,10 +4917,14 @@ window.hydrateVoultAssets = function () {
               '<div class="field col-4"><label>Cash/FD</label><input id="pl-h-cs" type="number" min="0" value="' + state.holdings.cash + '" /></div>' +
             '</div>' +
           '</div>' +
+          '<div class="btn-row" style="margin-top:16px;">' +
+            '<button class="btn btn-primary" id="pl-submit" type="button" style="width:100%;">Update Wealth Plan →</button>' +
+          '</div>' +
+          '<div class="muted" style="font-size:11.5px;margin-top:8px;text-align:center;">Saves automatically on this device &amp; syncs when signed in.</div>' +
         '</div>' +
 
         /* Pillar 2: Financial Planning Snapshot & Roadmaps */
-        '<div class="card col-7 reveal reveal-delay-1">' +
+        '<div class="card col-7 reveal reveal-delay-1" id="pl-results-card">' +
           '<div class="label gold">Pillar 02</div>' +
           '<h2 class="section-title">Financial Planning Roadmaps</h2>' +
           '<div class="grid-12" style="gap:12px;margin:12px 0 18px;">' +
@@ -4954,15 +4963,16 @@ window.hydrateVoultAssets = function () {
         '</div>' +
 
         /* Pillar 4: Tax & Risk Coordination */
-        '<div class="card col-6 reveal">' +
+        '<div class="card col-6 reveal" id="pl-tax-card">' +
           '<div class="label gold">Pillar 04 · Tax-Aware Moves</div>' +
           '<h2 class="section-title">Old vs New Tax Regime Estimator</h2>' +
-          '<p class="muted" style="font-size:12.5px;margin:0 0 12px;">Indicative India slab comparison on <strong>' + inr(state.salary * 12) + '</strong> annual gross.</p>' +
-          '<div class="grid-12" style="gap:10px;margin-bottom:14px;">' +
+          '<p class="muted" style="font-size:12.5px;margin:0 0 12px;line-height:1.45;">India lets you choose between <strong>New Regime</strong> (lower rates, ₹0 tax up to ₹12.75L salary, no deductions) and <strong>Old Regime</strong> (higher rates, but lets you subtract 80C, health insurance &amp; rent). Enter your deductions to see which saves more on <strong>' + inr(state.salary * 12) + '</strong>/yr.</p>' +
+          '<div class="grid-12" style="gap:10px;margin-bottom:12px;">' +
             '<div class="field col-4"><label>80C (max ₹1.5L)</label><input id="tx-80c" type="number" min="0" max="150000" value="' + state.tax80C + '" /></div>' +
             '<div class="field col-4"><label>80D Health (₹)</label><input id="tx-80d" type="number" min="0" value="' + state.tax80D + '" /></div>' +
             '<div class="field col-4"><label>HRA Exempt (₹)</label><input id="tx-hra" type="number" min="0" value="' + state.taxHra + '" /></div>' +
           '</div>' +
+          '<button class="btn btn-secondary btn-sm" id="tx-submit" type="button" style="width:100%;margin-bottom:12px;">Compare Tax Regimes</button>' +
           '<div class="grid-12" style="gap:10px;margin-bottom:12px;">' +
             '<div class="tile ' + (tx.better === 'New Regime' ? 'tile-accent' : '') + ' col-6"><div class="label">New Regime Est.</div><div class="metric-md tabular">' + inr(tx.newTax) + '</div><div style="font-size:11.5px;color:var(--muted);">incl. 4% cess · ₹75k std ded</div></div>' +
             '<div class="tile ' + (tx.better === 'Old Regime' ? 'tile-accent' : '') + ' col-6"><div class="label">Old Regime Est.</div><div class="metric-md tabular">' + inr(tx.oldTax) + '</div><div style="font-size:11.5px;color:var(--muted);">incl. 4% cess · ₹50k std ded</div></div>' +
@@ -5658,6 +5668,55 @@ window.hydrateVoultAssets = function () {
       on('tx-80c', 'input', function (e) { state.tax80C = Math.max(0, Number(e.target.value) || 0); saveState(); render(); });
       on('tx-80d', 'input', function (e) { state.tax80D = Math.max(0, Number(e.target.value) || 0); saveState(); render(); });
       on('tx-hra', 'input', function (e) { state.taxHra = Math.max(0, Number(e.target.value) || 0); saveState(); render(); });
+      on('pl-submit', 'click', function () {
+        var readNum = function (id, fallback) {
+          var el = document.getElementById(id);
+          return el ? Math.max(0, Number(el.value) || 0) : fallback;
+        };
+        state.salary = readNum('pl-sal', state.salary);
+        state.expenses = readNum('pl-exp', state.expenses);
+        state.assets = readNum('pl-ast', state.assets);
+        state.debts = readNum('pl-dbt', state.debts);
+        var horEl = document.getElementById('pl-hor');
+        if (horEl) state.horizonYears = clamp(Number(horEl.value) || 1, 1, 40);
+        var riskEl = document.getElementById('pl-risk');
+        if (riskEl) state.riskTolerance = riskEl.value;
+        state.holdings.equity = readNum('pl-h-eq', state.holdings.equity);
+        state.holdings.debt = readNum('pl-h-dt', state.holdings.debt);
+        state.holdings.cash = readNum('pl-h-cs', state.holdings.cash);
+        saveState();
+        render(false);
+        if (window.showToast) window.showToast('Wealth plan updated ✓');
+        var toast = document.getElementById('voult-toast');
+        if (toast) {
+          toast.textContent = 'Wealth plan updated ✓';
+          toast.classList.add('show');
+          setTimeout(function () { toast.classList.remove('show'); }, 2000);
+        }
+        var out = document.getElementById('pl-results-card');
+        if (out) {
+          out.classList.remove('ai-pulse');
+          void out.offsetWidth;
+          out.classList.add('ai-pulse');
+          out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+      on('tx-submit', 'click', function () {
+        var c = document.getElementById('tx-80c');
+        var d = document.getElementById('tx-80d');
+        var h = document.getElementById('tx-hra');
+        if (c) state.tax80C = clamp(Number(c.value) || 0, 0, 150000);
+        if (d) state.tax80D = Math.max(0, Number(d.value) || 0);
+        if (h) state.taxHra = Math.max(0, Number(h.value) || 0);
+        saveState();
+        render(false);
+        var txCard = document.getElementById('pl-tax-card');
+        if (txCard) {
+          txCard.classList.remove('ai-pulse');
+          void txCard.offsetWidth;
+          txCard.classList.add('ai-pulse');
+        }
+      });
       on('pl-event', 'change', function (e) { state.lifeEvent = e.target.value; saveState(); render(); });
       on('pl-mkt', 'change', function (e) { state.marketShift = e.target.value; saveState(); render(); });
       on('ck-term', 'change', function (e) { state.checklist.termCover = e.target.checked; saveState(); });
