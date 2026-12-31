@@ -99,6 +99,9 @@ html {
   scroll-behavior: smooth;
   background: var(--bg);
   font-size: 16px;
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 body {
   margin: 0;
@@ -111,6 +114,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   min-height: 100vh;
   position: relative;
 }
@@ -2450,15 +2455,22 @@ body.intro-active .hero .btn-primary::after {
   backdrop-filter: saturate(200%) blur(28px);
   -webkit-backdrop-filter: saturate(200%) blur(28px);
   box-shadow: var(--specular), 0 18px 44px rgba(0,0,0,0.52);
-  justify-content: space-around;
+  gap: 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
 }
+.mobile-tabbar::-webkit-scrollbar { display: none; }
 .mobile-tabbar a {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
-  flex: 1;
+  flex: 1 0 58px;
+  min-width: 58px;
   min-height: 48px;
   padding: 6px 4px;
   border-radius: 18px;
@@ -2467,6 +2479,8 @@ body.intro-active .hero .btn-primary::after {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: -0.01em;
+  white-space: nowrap;
+  scroll-snap-align: center;
   transition: color 150ms ease, background 150ms ease, transform 120ms ease;
 }
 .mobile-tabbar a svg { width: 20px; height: 20px; stroke-width: 1.9; }
@@ -2475,6 +2489,11 @@ body.intro-active .hero .btn-primary::after {
 
 /* Mobile-First Polish: Crisp touch feel, zero Safari zoom, compact phone cards */
 a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* Prevent iOS Safari auto-zoom on all phone viewports (portrait & landscape) */
+@media (max-width: 768px) {
+  input, select, textarea { font-size: 16px !important; }
+}
 
 @media (max-width: 720px) {
   .mobile-tabbar { display: flex; }
@@ -2817,7 +2836,7 @@ html[data-theme="light"] .mkt-stats { border-top-color: rgba(15, 23, 42, 0.08); 
         <a data-route="/afford" href="#/afford">Afford</a>
         <a data-route="/goals" href="#/goals">Goals</a>
         <a data-route="/shield" href="#/shield">Shield</a>
-        <a data-route="/news" href="#/news">News</a>
+        <a data-route="/news" href="#/news">Markets</a>
       </div>
       <div class="nav-actions">
         <button class="cmd-trigger" id="cmd-open" type="button" aria-label="Search &amp; quick jump">
@@ -2837,6 +2856,10 @@ html[data-theme="light"] .mkt-stats { border-top-color: rgba(15, 23, 42, 0.08); 
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>
       <span>Home</span>
     </a>
+    <a data-route="/start" href="#/start">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.3L19.5 10l-5.3 1.7L12 17l-2.2-5.3L4.5 10l5.3-1.7z"/></svg>
+      <span>Start</span>
+    </a>
     <a data-route="/plan" href="#/plan">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 15v-4"/><path d="M12 15V7"/><path d="M17 15v-6"/></svg>
       <span>Plan</span>
@@ -2845,9 +2868,17 @@ html[data-theme="light"] .mkt-stats { border-top-color: rgba(15, 23, 42, 0.08); 
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h2.5"/></svg>
       <span>Budget</span>
     </a>
+    <a data-route="/afford" href="#/afford">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span>Afford</span>
+    </a>
     <a data-route="/goals" href="#/goals">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>
       <span>Goals</span>
+    </a>
+    <a data-route="/shield" href="#/shield">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.8-3.4 8-8 9-4.6-1-8-4.2-8-9V7l8-4z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>
+      <span>Shield</span>
     </a>
     <a data-route="/news" href="#/news">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l5-5 4 4 7-7"/><path d="M15 8h5v5"/></svg>
@@ -4210,7 +4241,7 @@ window.hydrateVoultAssets = function () {
     { label: 'Can I Afford It?', sub: 'No-Cost EMI reality check', run: function () { navigateTo('/afford', true); } },
     { label: 'SIP Goal Calculator', sub: 'Step-Up & Rule of 72', run: function () { navigateTo('/goals', true); } },
     { label: 'Scam Shield', sub: 'Local SMS / UPI checker', run: function () { navigateTo('/shield', true); } },
-    { label: 'Finance News', sub: 'India & global markets', run: function () { navigateTo('/news', true); } },
+    { label: 'Markets & News', sub: 'Dow Jones, NIFTY 50 & live headlines', run: function () { navigateTo('/news', true); } },
     { label: 'Preset: Student · ₹18k', sub: 'Switch profile to Riya (20)', run: function () { applyProfilePreset('Riya', 20, 'Student/Intern', 18000); } },
     { label: 'Preset: Tech Dev · ₹85k', sub: 'Switch profile to Aarav (25)', run: function () { applyProfilePreset('Aarav', 25, 'Tech/IT', 85000); } },
     { label: 'Preset: Freelancer · ₹1.1L', sub: 'Switch profile to Kabir (28)', run: function () { applyProfilePreset('Kabir', 28, 'Freelance', 110000); } },
@@ -4819,7 +4850,7 @@ window.hydrateVoultAssets = function () {
           '<p class="muted" style="font-size:15px;line-height:1.6;margin:10px 0 22px;">From your very first student internship paycheck to long-term retirement and estate transfers, every pillar stays synced in real time on your device.</p>' +
           '<div class="btn-row">' +
             '<a class="btn btn-primary btn-sm" href="#/plan" data-route="/plan">Open Wealth Plan</a>' +
-            '<a class="btn btn-secondary btn-sm" href="#/news" data-route="/news">Finance News →</a>' +
+            '<a class="btn btn-secondary btn-sm" href="#/news" data-route="/news">Markets →</a>' +
           '</div>' +
         '</div>' +
 
@@ -6336,7 +6367,11 @@ window.hydrateVoultAssets = function () {
 
       var route = currentRoute();
       document.querySelectorAll('#nav-links a, #mobile-tabbar a').forEach(function (a) {
-        a.classList.toggle('active', a.getAttribute('data-route') === route);
+        var isActive = a.getAttribute('data-route') === route;
+        a.classList.toggle('active', isActive);
+        if (isActive && a.parentElement && a.parentElement.id === 'mobile-tabbar' && a.scrollIntoView) {
+          try { a.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (ignore) {}
+        }
       });
 
       var foot = document.getElementById('footer-status');
