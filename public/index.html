@@ -1398,8 +1398,11 @@ html[data-theme="light"] .page-banner .label.ok { color: #86efac; }
   box-shadow: var(--specular), 0 24px 60px rgba(0, 0, 0, 0.40);
 }
 
+.grid-12 > * { min-width: 0; }
 /* Sub-tile */
 .tile {
+  min-width: 0;
+  overflow: hidden;
   padding: 16px 18px;
   border: 1px solid var(--border);
   border-radius: 19px;
@@ -1486,9 +1489,9 @@ html[data-theme="light"] .page-banner .label.ok { color: #86efac; }
   text-transform: uppercase;
   color: var(--muted);
 }
-.metric-lg { font-size: clamp(2rem, 3.4vw, 2.85rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.06; margin-top: 4px; }
-.metric-md { font-size: 23px; font-weight: 700; letter-spacing: -0.025em; margin-top: 4px; line-height: 1.15; }
-.metric-sm { font-size: 17.5px; font-weight: 700; letter-spacing: -0.02em; margin-top: 3px; }
+.metric-lg { font-size: clamp(1.75rem, 3.4vw, 2.85rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.06; margin-top: 4px; overflow-wrap: anywhere; }
+.metric-md { font-size: clamp(17px, 1.8vw, 22px); font-weight: 700; letter-spacing: -0.025em; margin-top: 4px; line-height: 1.18; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.metric-sm { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; margin-top: 3px; overflow-wrap: anywhere; }
 
 /* Touch-Friendly Luxury Forms & Sliders */
 .field { display: flex; flex-direction: column; gap: 7px; }
@@ -5209,6 +5212,17 @@ window.hydrateVoultAssets = function () {
         }).join('')
       : '<tr><td colspan="4" class="muted">Enter your existing account balances above to see exact rebalancing shifts.</td></tr>';
 
+    var fmtShortInr = function (n) {
+      var sign = n < 0 ? '−' : '';
+      var abs = Math.abs(Number(n) || 0);
+      if (abs >= 1e11) return sign + '₹' + (abs / 1e12).toFixed(2).replace(/\.00$/, '') + ' L Cr';
+      if (abs >= 1e7) return sign + '₹' + (abs / 1e7).toFixed(2).replace(/\.00$/, '') + ' Cr';
+      if (abs >= 1e5) return sign + '₹' + (abs / 1e5).toFixed(2).replace(/\.00$/, '') + ' L';
+      return sign + inr(abs);
+    };
+    var runwayLabel = wp.runwayMonths >= 120 ? '10+ yrs' : (wp.runwayMonths + ' mo');
+    var dtiLabel = wp.dtiRatio > 999 ? '999%+' : (wp.dtiRatio + '%');
+
     return (
       '<div class="page-banner reveal">' +
         '<img class="page-banner-img" data-still="0.14" src="" data-asset="wealth" alt="" aria-hidden="true" onerror="this.style.display=\'none\'" />' +
@@ -5260,12 +5274,12 @@ window.hydrateVoultAssets = function () {
           '<div class="label gold">Pillar 02</div>' +
           '<h2 class="section-title">Financial Planning Roadmaps</h2>' +
           '<div class="grid-12" style="gap:12px;margin:12px 0 18px;">' +
-            '<div class="tile tile-accent col-4"><div class="label">Net Worth</div><div class="metric-md tabular accent-2">' + inr(wp.netWorth) + '</div></div>' +
-            '<div class="tile col-4"><div class="label">Emergency Runway</div><div class="metric-md tabular">' + wp.runwayMonths + ' mo</div></div>' +
-            '<div class="tile col-4"><div class="label">Debt-to-Annual Income</div><div class="metric-md tabular ' + (wp.dtiRatio > 50 ? 'warn' : 'ok') + '">' + wp.dtiRatio + '%</div></div>' +
+            '<div class="tile tile-accent col-4" title="' + esc(inr(wp.netWorth)) + '"><div class="label">Net Worth</div><div class="metric-md tabular accent-2">' + fmtShortInr(wp.netWorth) + '</div></div>' +
+            '<div class="tile col-4" title="' + esc(wp.runwayMonths + ' months') + '"><div class="label">Emergency Runway</div><div class="metric-md tabular">' + runwayLabel + '</div></div>' +
+            '<div class="tile col-4" title="' + esc(wp.dtiRatio + '%') + '"><div class="label">Debt-to-Income</div><div class="metric-md tabular ' + (wp.dtiRatio > 50 ? 'warn' : 'ok') + '">' + dtiLabel + '</div></div>' +
           '</div>' +
           '<div class="grid-12" style="gap:10px;margin-bottom:14px;">' +
-            '<div class="tile col-6"><div class="label">Budgeting &amp; Emergency</div><div style="font-size:13px;margin-top:4px;">Target <strong>' + inr(bp.emergencyTarget) + '</strong> (' + bp.emergencyMonths + 'm essentials). Current assets cover <strong>' + wp.runwayMonths + ' mo</strong>.</div></div>' +
+            '<div class="tile col-6"><div class="label">Budgeting &amp; Emergency</div><div style="font-size:13px;margin-top:4px;">Target <strong title="' + esc(inr(bp.emergencyTarget)) + '">' + fmtShortInr(bp.emergencyTarget) + '</strong> (' + bp.emergencyMonths + 'm essentials). Current assets cover <strong>' + runwayLabel + '</strong>.</div></div>' +
             '<div class="tile col-6"><div class="label">Major Purchases &amp; Education</div><div style="font-size:13px;margin-top:4px;">Keep <strong class="accent-2">&lt;3 yr goals</strong> in Liquid/FD/Short-Duration Debt — not equities.</div></div>' +
             '<div class="tile col-6"><div class="label">Retirement Horizon</div><div style="font-size:13px;margin-top:4px;"><strong>' + Math.max(1, 60 - state.age) + ' yrs</strong> left to age 60. Automate an annual 10% SIP step-up.</div></div>' +
             '<div class="tile col-6"><div class="label">Estate &amp; Legacy Transfers</div><div style="font-size:13px;margin-top:4px;">Verify bank/PF/MF nominees &amp; draft a simple registered Will once dependents/assets grow.</div></div>' +
