@@ -1,6 +1,6 @@
 # Voult-Financial-Advisor-
 
-Voult — Precision Budgeting, Money Education & Wealth Planning (India 18+).
+Voult — **Personal Finance & Wealth Planning Tool** (Educational · India 18+). Not a SEBI-registered investment advisor.
 
 Configured for **Vercel** deployment using serverless functions (`api/`) and **Postgres** (`pg`) for persistent accounts, sessions, rate limiting, and synced app state. Database tables are created automatically on first request.
 
