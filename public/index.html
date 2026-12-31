@@ -2498,6 +2498,165 @@ body::after, #cursor-aura { display: none !important; }
   @keyframes riseIn { from { opacity: 0; scale: .92; } to { opacity: 1; scale: 1; } }
   @keyframes slideIn { from { opacity: 0; translate: -32px 0; } to { opacity: 1; translate: 0 0; } }
 }
+/* ==========================================================================
+   IPHONE STOCKS-STYLE LIVE MARKETS (India + US) ON NEWS PAGE
+   ========================================================================== */
+.mkt-panel {
+  border-radius: 26px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  box-shadow: var(--specular), var(--shadow-lg);
+  padding: 22px 24px 20px;
+  margin-bottom: 22px;
+}
+.mkt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.mkt-title { font-size: 19px; font-weight: 700; letter-spacing: -0.025em; margin: 0; }
+.mkt-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.mkt-controls { display: flex; align-items: center; gap: 8px; }
+.mkt-seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(120, 120, 128, 0.22);
+}
+html[data-theme="light"] .mkt-seg { background: rgba(118, 118, 128, 0.12); }
+.mkt-seg button {
+  border: 0;
+  background: transparent;
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+.mkt-seg button.active {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+}
+html[data-theme="light"] .mkt-seg button.active { background: #fff; color: #0f172a; }
+.mkt-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+@media (max-width: 960px) { .mkt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .mkt-grid { grid-template-columns: 1fr; } }
+.mkt-tile {
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 13px 14px 12px;
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+.mkt-tile:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.22); }
+.mkt-tile.active {
+  border-color: rgba(90, 200, 250, 0.55);
+  background: rgba(10, 132, 255, 0.12);
+}
+html[data-theme="light"] .mkt-tile { background: rgba(15, 23, 42, 0.035); border-color: rgba(15, 23, 42, 0.07); }
+html[data-theme="light"] .mkt-tile.active { background: rgba(10, 132, 255, 0.08); border-color: rgba(10, 132, 255, 0.45); }
+.mkt-tile-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+.mkt-name { font-size: 13.5px; font-weight: 600; letter-spacing: -0.015em; }
+.mkt-exch { font-size: 11px; color: var(--muted); }
+.mkt-spark { width: 100%; height: 36px; display: block; overflow: visible; }
+.mkt-tile-bot { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.mkt-price { font-size: 14.5px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.mkt-chg {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.mkt-up { color: #30d158; background: rgba(48, 209, 88, 0.14); }
+.mkt-dn { color: #ff453a; background: rgba(255, 69, 58, 0.14); }
+html[data-theme="light"] .mkt-up { color: #15803d; background: rgba(22, 163, 74, 0.12); }
+html[data-theme="light"] .mkt-dn { color: #dc2626; background: rgba(220, 38, 38, 0.1); }
+
+.mkt-detail {
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 18px 20px 14px;
+}
+html[data-theme="light"] .mkt-detail { background: rgba(15, 23, 42, 0.025); border-color: rgba(15, 23, 42, 0.07); }
+.mkt-detail-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.mkt-big-price {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+.mkt-delta { font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.mkt-chart-box { position: relative; width: 100%; height: 210px; touch-action: none; user-select: none; }
+.mkt-chart-box svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.mkt-scrub-pill {
+  position: absolute;
+  top: -4px;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 9px;
+  background: rgba(18, 22, 32, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.mkt-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+@media (max-width: 640px) { .mkt-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+html[data-theme="light"] .mkt-stats { border-top-color: rgba(15, 23, 42, 0.08); }
+.mkt-stat-k { font-size: 11px; color: var(--muted); }
+.mkt-stat-v { font-size: 14px; font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.mkt-skeleton {
+  height: 180px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+  background-size: 200% 100%;
+  animation: mktShimmer 1.4s infinite linear;
+}
+@keyframes mktShimmer { to { background-position: -200% 0; } }
 </style>
 </head>
 <body>
@@ -3747,7 +3906,13 @@ window.hydrateVoultAssets = function () {
   // Runtime-only live RSS news cache (never bloats localStorage)
   var liveNewsItems = null;
   var liveNewsStatus = 'curated'; // 'curated' | 'loading' | 'live' | 'error'
-  var liveNewsUpdatedAt = 'Dec 30, 2026';
+  var liveNewsUpdatedAt = 'Dec 31, 2026';
+
+  // Runtime-only live markets cache (India: NIFTY/SENSEX, US: Dow Jones/Nasdaq)
+  var liveMarketsByRange = {};
+  var liveMarketRange = '1d';
+  var liveMarketStatus = 'idle'; // 'idle' | 'loading' | 'live' | 'error'
+  var activeMarketId = 'dow';
 
   var STORAGE_KEY = 'voult_app_v3';
   function loadState() {
@@ -4999,6 +5164,186 @@ window.hydrateVoultAssets = function () {
       });
   }
 
+  function fmtMarketNum(n) {
+    if (!Number.isFinite(n)) return '—';
+    return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function fetchLiveMarkets(rangeKey, force) {
+    var rk = rangeKey || liveMarketRange || '1d';
+    liveMarketRange = rk;
+    if (!force && liveMarketsByRange[rk] && (Date.now() - liveMarketsByRange[rk].fetchedAt < 60000)) {
+      liveMarketStatus = 'live';
+      render(false);
+      return;
+    }
+    if (typeof fetch !== 'function' || location.protocol === 'file:' || location.hostname.endsWith('github.io')) {
+      liveMarketStatus = 'error';
+      render(false);
+      return;
+    }
+    liveMarketStatus = 'loading';
+    render(false);
+    fetch('/api/markets?range=' + encodeURIComponent(rk))
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && data.status === 'ok' && Array.isArray(data.markets) && data.markets.length) {
+          liveMarketsByRange[rk] = { markets: data.markets, fetchedAt: Date.now() };
+          if (!data.markets.some(function (m) { return m.id === activeMarketId; })) {
+            activeMarketId = data.markets[0].id;
+          }
+          liveMarketStatus = 'live';
+        } else {
+          liveMarketStatus = 'error';
+        }
+        render(false);
+      })
+      .catch(function () {
+        liveMarketStatus = 'error';
+        render(false);
+      });
+  }
+
+  function buildSparkSvg(points, isUp, uid) {
+    if (!points || points.length < 2) return '<svg class="mkt-spark" viewBox="0 0 120 36"></svg>';
+    var vals = points.map(function (pt) { return pt.p; });
+    var minV = Math.min.apply(null, vals);
+    var maxV = Math.max.apply(null, vals);
+    var span = Math.max(0.01, maxV - minV);
+    var color = isUp ? '#30d158' : '#ff453a';
+    var d = points.map(function (pt, idx) {
+      var x = (idx / (points.length - 1)) * 120;
+      var y = 32 - ((pt.p - minV) / span) * 26;
+      return (idx === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ');
+    var area = d + ' L120,36 L0,36 Z';
+    return (
+      '<svg class="mkt-spark" viewBox="0 0 120 36" preserveAspectRatio="none">' +
+        '<defs><linearGradient id="sp-' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="' + color + '" stop-opacity="0.28"/>' +
+          '<stop offset="100%" stop-color="' + color + '" stop-opacity="0"/>' +
+        '</linearGradient></defs>' +
+        '<path d="' + area + '" fill="url(#sp-' + uid + ')"/>' +
+        '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>'
+    );
+  }
+
+  function renderMarketsSection() {
+    var entry = liveMarketsByRange[liveMarketRange];
+    var list = entry ? entry.markets : [];
+    var segHtml = ['1d', '5d', '1mo'].map(function (rk) {
+      var lbl = rk === '1d' ? '1D' : rk === '5d' ? '5D' : '1M';
+      return '<button type="button" class="' + (liveMarketRange === rk ? 'active' : '') + '" data-mkt-range="' + rk + '">' + lbl + '</button>';
+    }).join('');
+
+    var bodyHtml = '';
+    if (!list.length && liveMarketStatus === 'loading') {
+      bodyHtml = '<div class="mkt-skeleton"></div>';
+    } else if (!list.length && liveMarketStatus === 'error') {
+      bodyHtml =
+        '<div style="text-align:center;padding:28px 14px;color:var(--muted);font-size:13.5px;">' +
+          'Couldn\'t load live market charts right now.' +
+          '<div style="margin-top:10px;"><button type="button" class="btn btn-secondary btn-sm" id="mkt-retry">Try again</button></div>' +
+        '</div>';
+    } else if (!list.length) {
+      bodyHtml = '<div class="mkt-skeleton"></div>';
+    } else {
+      var active = list.find(function (m) { return m.id === activeMarketId; }) || list[0];
+      var tilesHtml = list.map(function (m) {
+        var up = m.change >= 0;
+        var sign = up ? '+' : '';
+        var flag = m.flag === 'IN' ? '🇮🇳' : '🇺🇸';
+        return (
+          '<button type="button" class="mkt-tile' + (m.id === active.id ? ' active' : '') + '" data-mkt-id="' + esc(m.id) + '">' +
+            '<div class="mkt-tile-top">' +
+              '<div><div class="mkt-name">' + flag + ' ' + esc(m.name) + '</div><div class="mkt-exch">' + esc(m.exchange) + ' · ' + esc(m.region) + '</div></div>' +
+            '</div>' +
+            buildSparkSvg(m.points, up, esc(m.id + '-' + liveMarketRange)) +
+            '<div class="mkt-tile-bot">' +
+              '<span class="mkt-price">' + fmtMarketNum(m.price) + '</span>' +
+              '<span class="mkt-chg ' + (up ? 'mkt-up' : 'mkt-dn') + '">' + sign + m.changePct.toFixed(2) + '%</span>' +
+            '</div>' +
+          '</button>'
+        );
+      }).join('');
+
+      var aUp = active.change >= 0;
+      var aSign = aUp ? '+' : '';
+      var aColor = aUp ? '#30d158' : '#ff453a';
+      var pts = active.points || [];
+      var vals = pts.map(function (pt) { return pt.p; });
+      if (Number.isFinite(active.prevClose)) vals.push(active.prevClose);
+      var minV = vals.length ? Math.min.apply(null, vals) : active.price;
+      var maxV = vals.length ? Math.max.apply(null, vals) : active.price;
+      var pad = Math.max((maxV - minV) * 0.08, 1);
+      var yMin = minV - pad, yMax = maxV + pad;
+      var ySpan = Math.max(0.01, yMax - yMin);
+      var W = 680, H = 200;
+      var yOf = function (v) { return H - 10 - ((v - yMin) / ySpan) * (H - 22); };
+      var xOf = function (i) { return pts.length > 1 ? (i / (pts.length - 1)) * W : W / 2; };
+
+      var lineD = pts.map(function (pt, idx) {
+        return (idx === 0 ? 'M' : 'L') + xOf(idx).toFixed(1) + ',' + yOf(pt.p).toFixed(1);
+      }).join(' ');
+      var areaD = pts.length > 1 ? lineD + ' L' + W + ',' + (H - 6) + ' L0,' + (H - 6) + ' Z' : '';
+      var prevY = yOf(active.prevClose).toFixed(1);
+      var sessionLabel = active.isFallbackSession ? ('Last full session · ' + active.sessionDate) : (liveMarketRange === '1d' ? ('Session · ' + active.sessionDate) : (liveMarketRange.toUpperCase() + ' · Through ' + active.sessionDate));
+
+      bodyHtml =
+        '<div class="mkt-grid">' + tilesHtml + '</div>' +
+        '<div class="mkt-detail">' +
+          '<div class="mkt-detail-top">' +
+            '<div>' +
+              '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">' +
+                '<strong style="font-size:17px;">' + (active.flag === 'IN' ? '🇮🇳 ' : '🇺🇸 ') + esc(active.name) + '</strong>' +
+                '<span class="mkt-exch">' + esc(active.exchange) + ' · ' + esc(sessionLabel) + '</span>' +
+              '</div>' +
+              '<div class="mkt-big-price" id="mkt-live-price">' + fmtMarketNum(active.price) + '</div>' +
+              '<div class="mkt-delta" id="mkt-live-delta" style="color:' + aColor + ';">' + aSign + fmtMarketNum(active.change) + ' (' + aSign + active.changePct.toFixed(2) + '%)</div>' +
+            '</div>' +
+            '<span class="pill ' + (aUp ? 'pill-ok' : 'pill-warn') + '">' + (liveMarketRange === '1d' ? 'Daily Chart' : liveMarketRange === '5d' ? '5-Day Chart' : '1-Month Chart') + '</span>' +
+          '</div>' +
+          '<div class="mkt-chart-box" id="mkt-chart-box">' +
+            '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
+              '<defs><linearGradient id="mktAreaGrad" x1="0" y1="0" x2="0" y2="1">' +
+                '<stop offset="0%" stop-color="' + aColor + '" stop-opacity="0.24"/>' +
+                '<stop offset="100%" stop-color="' + aColor + '" stop-opacity="0"/>' +
+              '</linearGradient></defs>' +
+              '<line x1="0" y1="' + prevY + '" x2="' + W + '" y2="' + prevY + '" stroke="rgba(255,255,255,0.2)" stroke-dasharray="4 5" stroke-width="1.2"/>' +
+              (areaD ? '<path d="' + areaD + '" fill="url(#mktAreaGrad)"/>' : '') +
+              (lineD ? '<path d="' + lineD + '" fill="none" stroke="' + aColor + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' : '') +
+              '<line id="mkt-cross-x" x1="0" y1="0" x2="0" y2="' + (H - 6) + '" stroke="rgba(255,255,255,0.3)" stroke-width="1" style="opacity:0"/>' +
+              '<circle id="mkt-cross-dot" cx="0" cy="0" r="4.5" fill="' + aColor + '" stroke="#0b0d14" stroke-width="2" style="opacity:0"/>' +
+            '</svg>' +
+            '<div class="mkt-scrub-pill" id="mkt-scrub-pill"></div>' +
+          '</div>' +
+          '<div class="mkt-stats">' +
+            '<div><div class="mkt-stat-k">Open</div><div class="mkt-stat-v">' + fmtMarketNum(active.open) + '</div></div>' +
+            '<div><div class="mkt-stat-k">High</div><div class="mkt-stat-v">' + fmtMarketNum(active.high) + '</div></div>' +
+            '<div><div class="mkt-stat-k">Low</div><div class="mkt-stat-v">' + fmtMarketNum(active.low) + '</div></div>' +
+            '<div><div class="mkt-stat-k">Prev Close</div><div class="mkt-stat-v">' + fmtMarketNum(active.prevClose) + '</div></div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    return (
+      '<section class="mkt-panel reveal" aria-label="Live India and US market indices">' +
+        '<div class="mkt-head">' +
+          '<div>' +
+            '<h2 class="mkt-title">Live Markets</h2>' +
+            '<div class="mkt-sub">India (NIFTY 50, SENSEX) &amp; US (Dow Jones, Nasdaq) · hover chart to inspect prices</div>' +
+          '</div>' +
+          '<div class="mkt-controls">' +
+            '<div class="mkt-seg" role="group" aria-label="Chart range">' + segHtml + '</div>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="mkt-refresh" aria-label="Refresh markets">' + (liveMarketStatus === 'loading' ? '…' : '↻') + '</button>' +
+          '</div>' +
+        '</div>' +
+        bodyHtml +
+      '</section>'
+    );
+  }
+
   function renderNews() {
     var pool = (liveNewsItems && liveNewsItems.length) ? liveNewsItems : CURATED_NEWS;
     var activeFilter = state.newsFilter || 'All';
@@ -5068,15 +5413,16 @@ window.hydrateVoultAssets = function () {
       );
     }).join('');
 
+    var todayLabel = new Date().toLocaleDateString('en-IN', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
     return (
       '<div class="page-banner reveal">' +
         '<img class="page-banner-img" data-still="0.14" src="" data-asset="wealth" alt="" aria-hidden="true" onerror="this.style.display=\'none\'" />' +
         '<div class="page-banner-scrim"></div>' +
         '<div class="page-banner-content" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px;max-width:none;">' +
           '<div style="max-width:680px;">' +
-            '<div class="label gold">Wednesday, December 30, 2026 · India &amp; Global Edition</div>' +
-            '<h1>Finance News</h1>' +
-            '<p>Headlines from the Economic Times markets feed, loaded through the app server.</p>' +
+            '<div class="label gold">' + esc(todayLabel) + ' · India &amp; US Edition</div>' +
+            '<h1>Markets &amp; News</h1>' +
+            '<p>Daily charts for Dow Jones, Nasdaq, NIFTY 50, and SENSEX alongside live market headlines.</p>' +
           '</div>' +
           '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;">' +
             statusPill +
@@ -5084,6 +5430,8 @@ window.hydrateVoultAssets = function () {
           '</div>' +
         '</div>' +
       '</div>' +
+
+      renderMarketsSection() +
 
       '<div class="reveal" style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px;">' + watchHtml + '</div>' +
 
@@ -5316,8 +5664,29 @@ window.hydrateVoultAssets = function () {
     }
 
     if (route === '/news') {
+      if (liveMarketStatus === 'idle' && !liveMarketsByRange[liveMarketRange]) {
+        fetchLiveMarkets(liveMarketRange, false);
+      }
       on('nw-refresh', 'click', function () {
         fetchLiveFinanceNews();
+      });
+      on('mkt-refresh', 'click', function () {
+        fetchLiveMarkets(liveMarketRange, true);
+      });
+      on('mkt-retry', 'click', function () {
+        fetchLiveMarkets(liveMarketRange, true);
+      });
+      document.querySelectorAll('[data-mkt-range]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var rk = btn.getAttribute('data-mkt-range');
+          fetchLiveMarkets(rk, false);
+        });
+      });
+      document.querySelectorAll('[data-mkt-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMarketId = btn.getAttribute('data-mkt-id');
+          render(false);
+        });
       });
       document.querySelectorAll('[data-news-cat]').forEach(function (chip) {
         chip.addEventListener('click', function () {
@@ -5326,6 +5695,71 @@ window.hydrateVoultAssets = function () {
           render(false);
         });
       });
+
+      // Interactive hover / touch crosshair scrub on featured market chart
+      var box = document.getElementById('mkt-chart-box');
+      var entry = liveMarketsByRange[liveMarketRange];
+      if (box && entry && entry.markets.length) {
+        var active = entry.markets.find(function (m) { return m.id === activeMarketId; }) || entry.markets[0];
+        var pts = active.points || [];
+        var crossX = document.getElementById('mkt-cross-x');
+        var crossDot = document.getElementById('mkt-cross-dot');
+        var pill = document.getElementById('mkt-scrub-pill');
+        var livePriceEl = document.getElementById('mkt-live-price');
+        var liveDeltaEl = document.getElementById('mkt-live-delta');
+        if (pts.length > 1 && crossX && crossDot && pill) {
+          var vals = pts.map(function (pt) { return pt.p; });
+          if (Number.isFinite(active.prevClose)) vals.push(active.prevClose);
+          var minV = Math.min.apply(null, vals), maxV = Math.max.apply(null, vals);
+          var pad = Math.max((maxV - minV) * 0.08, 1);
+          var yMin = minV - pad, yMax = maxV + pad;
+          var ySpan = Math.max(0.01, yMax - yMin);
+          var W = 680, H = 200;
+
+          function showAt(clientX) {
+            var r = box.getBoundingClientRect();
+            var ratio = clamp((clientX - r.left) / Math.max(1, r.width), 0, 1);
+            var idx = Math.round(ratio * (pts.length - 1));
+            var pt = pts[idx];
+            var xSvg = (idx / (pts.length - 1)) * W;
+            var ySvg = H - 10 - ((pt.p - yMin) / ySpan) * (H - 22);
+            crossX.setAttribute('x1', xSvg.toFixed(1));
+            crossX.setAttribute('x2', xSvg.toFixed(1));
+            crossX.style.opacity = '1';
+            crossDot.setAttribute('cx', xSvg.toFixed(1));
+            crossDot.setAttribute('cy', ySvg.toFixed(1));
+            crossDot.style.opacity = '1';
+            var dt = new Date(pt.t * 1000);
+            var tStr = liveMarketRange === '1mo'
+              ? dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: active.tz })
+              : dt.toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: active.tz });
+            pill.textContent = fmtMarketNum(pt.p) + ' · ' + tStr;
+            pill.style.left = clamp((ratio * 100), 12, 88) + '%';
+            pill.style.opacity = '1';
+            if (livePriceEl) livePriceEl.textContent = fmtMarketNum(pt.p);
+            if (liveDeltaEl && active.prevClose) {
+              var ch = pt.p - active.prevClose;
+              var cp = (ch / active.prevClose) * 100;
+              var up = ch >= 0;
+              liveDeltaEl.style.color = up ? '#30d158' : '#ff453a';
+              liveDeltaEl.textContent = (up ? '+' : '') + fmtMarketNum(ch) + ' (' + (up ? '+' : '') + cp.toFixed(2) + '%)';
+            }
+          }
+          function resetScrub() {
+            crossX.style.opacity = '0';
+            crossDot.style.opacity = '0';
+            pill.style.opacity = '0';
+            if (livePriceEl) livePriceEl.textContent = fmtMarketNum(active.price);
+            if (liveDeltaEl) {
+              var up = active.change >= 0;
+              liveDeltaEl.style.color = up ? '#30d158' : '#ff453a';
+              liveDeltaEl.textContent = (up ? '+' : '') + fmtMarketNum(active.change) + ' (' + (up ? '+' : '') + active.changePct.toFixed(2) + '%)';
+            }
+          }
+          box.addEventListener('pointermove', function (e) { showAt(e.clientX); });
+          box.addEventListener('pointerleave', resetScrub);
+        }
+      }
     }
   }
 
