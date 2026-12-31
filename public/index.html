@@ -2766,6 +2766,227 @@ html[data-theme="light"] .mkt-stats { border-top-color: rgba(15, 23, 42, 0.08); 
   animation: mktShimmer 1.4s infinite linear;
 }
 @keyframes mktShimmer { to { background-position: -200% 0; } }
+/* ==========================================================================
+   FULL-BLEED LOW-KEY HERO + DOF + IN-SCENE TYPE + SCROLL CAMERA
+   & SCROLL-DRIVEN 3D EXPLODED 5-LAYER WEALTH STACK
+   ========================================================================== */
+.hero {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: -94px;
+  padding: 118px max(24px, calc(50vw - 622px)) 40px;
+  min-height: min(820px, 100svh);
+  min-height: min(820px, 100vh);
+  border-radius: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: #030408;
+  margin-bottom: 18px;
+}
+html[data-theme="light"] .hero { background: #f2f4f8; }
+.hero::before { display: none !important; }
+.hero-overlay {
+  background:
+    radial-gradient(ellipse 68% 64% at 78% 42%, rgba(228, 186, 100, 0.14) 0%, transparent 62%),
+    radial-gradient(ellipse 56% 58% at 18% 36%, rgba(10, 132, 255, 0.14) 0%, transparent 60%),
+    linear-gradient(96deg, rgba(2, 3, 7, 0.92) 0%, rgba(2, 3, 7, 0.66) 44%, rgba(2, 3, 7, 0.18) 78%, rgba(2, 3, 7, 0.36) 100%),
+    linear-gradient(180deg, rgba(2, 3, 7, 0.56) 0%, rgba(2, 3, 7, 0.0) 24%, rgba(2, 3, 7, 0.0) 68%, #000000 100%) !important;
+}
+html[data-theme="light"] .hero-overlay {
+  background:
+    radial-gradient(ellipse 65% 58% at 76% 44%, rgba(228, 186, 100, 0.12) 0%, transparent 60%),
+    linear-gradient(96deg, rgba(245, 245, 247, 0.95) 0%, rgba(245, 245, 247, 0.80) 48%, rgba(245, 245, 247, 0.25) 100%),
+    linear-gradient(180deg, rgba(245, 245, 247, 0.42) 0%, transparent 25%, #f5f5f7 100%) !important;
+}
+
+/* Faked 60 FPS Depth-of-Field lens vignette + soft foreground bokeh */
+.hero-dof {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow: inset 0 0 130px 44px rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(0px);
+}
+html[data-theme="light"] .hero-dof { box-shadow: inset 0 0 90px 24px rgba(245, 245, 247, 0.48); }
+.hero-bokeh {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  filter: blur(26px);
+  opacity: 0.38;
+  will-change: transform;
+  animation: bokehDrift 11s ease-in-out infinite alternate;
+}
+.hero-bokeh-1 { width: 220px; height: 220px; right: 6%; top: 18%; background: radial-gradient(circle, rgba(246, 217, 142, 0.55), transparent 70%); }
+.hero-bokeh-2 { width: 260px; height: 260px; left: -4%; bottom: 14%; background: radial-gradient(circle, rgba(10, 132, 255, 0.48), transparent 70%); animation-delay: -3.5s; }
+.hero-bokeh-3 { width: 140px; height: 140px; right: 36%; bottom: 8%; background: radial-gradient(circle, rgba(90, 200, 250, 0.4), transparent 70%); animation-delay: -6s; }
+@keyframes bokehDrift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(18px, -22px, 0) scale(1.12); }
+}
+
+/* Type-in-the-Scene: monumental subtle wordmark seated behind UI, ahead of bg coins */
+.hero-scene-type {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate3d(-50%, -50%, 0);
+  z-index: 2;
+  font-size: clamp(6rem, 21vw, 19rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.075);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(228, 186, 100, 0.025) 60%, transparent 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+html[data-theme="light"] .hero-scene-type {
+  -webkit-text-stroke: 1px rgba(15, 23, 42, 0.05);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.045) 0%, transparent 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.hero-stage-grid, .hero-stats {
+  width: 100%;
+  max-width: 1244px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero-bg-img { will-change: transform; }
+.hero-stage-grid { will-change: transform, opacity; }
+@media (max-width: 720px) {
+  .hero {
+    margin-top: -78px;
+    padding: 96px 16px 26px !important;
+    min-height: auto;
+  }
+  .hero-scene-type { font-size: clamp(4.5rem, 26vw, 7rem); top: 30%; }
+  .hero-bokeh { opacity: 0.24; }
+}
+
+/* Scroll-Driven 3D Exploded 5-Layer Wealth Stack */
+.exploded-band {
+  position: relative;
+  border-radius: 30px;
+  border: 1px solid var(--border);
+  background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(10, 132, 255, 0.08), rgba(228, 186, 100, 0.04) 45%, var(--surface) 82%);
+  box-shadow: var(--specular), var(--shadow-lg);
+  padding: 40px 36px 36px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  --explode: 0.2;
+}
+.exploded-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.exploded-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .exploded-band { padding: 26px 18px 24px; border-radius: 24px; }
+  .exploded-layout { grid-template-columns: 1fr; gap: 18px; }
+}
+.exploded-stage {
+  position: relative;
+  height: 360px;
+  display: grid;
+  place-items: center;
+  perspective: 1200px;
+}
+@media (max-width: 720px) { .exploded-stage { height: 290px; } }
+.stack-3d {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  transform-style: preserve-3d;
+  transform: rotateX(58deg) rotateZ(-36deg);
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (max-width: 720px) { .stack-3d { width: 196px; height: 196px; } }
+.stack-plate {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(16, 20, 32, 0.78));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  text-decoration: none;
+  color: #f5f5f7;
+  cursor: pointer;
+  transform: translateZ(calc((var(--idx) - 2) * (10px + var(--explode) * 38px)));
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+}
+html[data-theme="light"] .stack-plate {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(226, 232, 240, 0.8));
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+  box-shadow: 0 18px 34px rgba(15, 23, 42, 0.14);
+}
+.stack-plate:hover {
+  border-color: var(--plate-accent, #5ac8fa);
+  box-shadow: 0 0 28px var(--plate-glow, rgba(90, 200, 250, 0.42)), 0 24px 48px rgba(0, 0, 0, 0.5);
+}
+.stack-plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border-left: 3px solid var(--plate-accent, #5ac8fa);
+  pointer-events: none;
+}
+.stack-plate-idx {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--plate-accent, #5ac8fa);
+}
+.stack-plate-name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.stack-list { display: flex; flex-direction: column; gap: 8px; }
+.stack-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 200ms ease, border-color 200ms ease, background 200ms ease;
+}
+.stack-item:hover {
+  transform: translateX(4px);
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.06);
+}
+.stack-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -4151,12 +4372,39 @@ window.hydrateVoultAssets = function () {
     var navWrap = document.getElementById('nav-wrap');
     if (navWrap) navWrap.classList.toggle('scrolled', scrollY > 28);
 
-    // 3. Scroll-linked hero content fade & drift (Apple keynote style)
-    var heroContent = document.querySelector('.hero-content');
-    if (heroContent) {
-      var p = Math.min(1, scrollY / 520);
-      heroContent.style.transform = 'translate3d(0, ' + (p * -36).toFixed(1) + 'px, 0) scale(' + (1 - p * 0.035).toFixed(3) + ')';
-      heroContent.style.opacity = String(Math.max(0.18, 1 - p * 0.92).toFixed(2));
+    // 3. Scroll-linked Cinema Camera on Full-Bleed Hero (Apple keynote style)
+    var heroStage = document.querySelector('.hero-stage-grid');
+    var heroStats = document.querySelector('.hero-stats');
+    var heroBg = document.querySelector('.hero-bg-img');
+    var heroSceneType = document.querySelector('.hero-scene-type');
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reducedMotion && scrollY < 1000) {
+      var p = Math.min(1, scrollY / 680);
+      if (heroStage) {
+        heroStage.style.transform = 'translate3d(0, ' + (p * -34).toFixed(1) + 'px, 0) scale(' + (1 - p * 0.038).toFixed(3) + ')';
+        heroStage.style.opacity = String(Math.max(0.14, 1 - p * 0.94).toFixed(2));
+      }
+      if (heroStats) {
+        heroStats.style.transform = 'translate3d(0, ' + (p * -18).toFixed(1) + 'px, 0)';
+        heroStats.style.opacity = String(Math.max(0.12, 1 - p * 1.1).toFixed(2));
+      }
+      if (heroBg) {
+        heroBg.style.transform = 'translate3d(0, ' + (p * 52).toFixed(1) + 'px, 0) scale(' + (1.02 + p * 0.11).toFixed(3) + ')';
+      }
+      if (heroSceneType) {
+        heroSceneType.style.transform = 'translate3d(-50%, calc(-50% + ' + (p * 74).toFixed(1) + 'px), 0) scale(' + (1 + p * 0.08).toFixed(3) + ')';
+        heroSceneType.style.opacity = String(Math.max(0.08, 1 - p * 0.72).toFixed(2));
+      }
+    }
+
+    // 3b. Scroll-driven 3D Exploded 5-Layer Wealth Stack
+    var expBand = document.getElementById('exploded-stack');
+    if (expBand && expBand.getAttribute('data-manual') !== '1') {
+      var er = expBand.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      var ep = (vh * 0.88 - er.top) / (vh * 0.65);
+      ep = Math.max(0, Math.min(1, ep));
+      expBand.style.setProperty('--explode', reducedMotion ? '1' : ep.toFixed(3));
     }
 
     // 4. Scroll-scrubbed horizontal marquee ribbon
@@ -4440,11 +4688,16 @@ window.hydrateVoultAssets = function () {
         '<button type="button" class="chapter-dot" data-jump="pillars" title="5-Pillar Planning"></button>' +
       '</nav>' +
 
-      /* === CLEAN IPHONE-STYLE HERO === */
+      /* === FULL-BLEED LOW-KEY CINEMA HERO === */
       '<section id="top" class="hero">' +
         '<img class="hero-bg-img" data-still="0.18" src="" data-asset="hero" alt="" aria-hidden="true" onerror="this.style.display=\'none\'" />' +
         '<canvas id="hero-canvas"></canvas>' +
         '<div class="hero-overlay"></div>' +
+        '<div class="hero-dof" aria-hidden="true"></div>' +
+        '<div class="hero-scene-type" aria-hidden="true">VOULT</div>' +
+        '<span class="hero-bokeh hero-bokeh-1" aria-hidden="true"></span>' +
+        '<span class="hero-bokeh hero-bokeh-2" aria-hidden="true"></span>' +
+        '<span class="hero-bokeh hero-bokeh-3" aria-hidden="true"></span>' +
         '<div class="hero-spotlight" aria-hidden="true"></div>' +
 
         '<div class="hero-stage-grid">' +
@@ -4838,6 +5091,35 @@ window.hydrateVoultAssets = function () {
               '<div class="milestone-node"><span class="milestone-dot"></span><strong>' + Math.max(1, Math.round(bp.targetMonths / 2)) + ' mo</strong><span>' + inrCompact(state.buyPrice / 2) + '</span></div>' +
               '<div class="milestone-node"><span class="milestone-dot gold"></span><strong class="gold">' + futureMonthLabel(bp.targetMonths) + '</strong><span>Goal Ready</span></div>' +
             '</div>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+
+      /* === SCROLL-DRIVEN 3D EXPLODED 5-LAYER WEALTH STACK === */
+      '<section id="exploded-stack" class="exploded-band reveal">' +
+        '<div class="exploded-head">' +
+          '<div>' +
+            '<div class="label gold">Architecture · Scroll to Explode</div>' +
+            '<h2 class="section-title-lg" style="margin:4px 0 0;">Your Wealth Stack, Layered.</h2>' +
+          '</div>' +
+          '<button type="button" class="btn btn-secondary btn-sm" id="explode-toggle">Toggle Exploded View</button>' +
+        '</div>' +
+        '<div class="exploded-layout">' +
+          '<div class="exploded-stage" aria-label="Interactive 3D wealth stack">' +
+            '<div class="stack-3d">' +
+              '<a class="stack-plate" href="#/budget" data-route="/budget" style="--idx:0;--plate-accent:#94a3b8;--plate-glow:rgba(148,163,184,0.35)"><span class="stack-plate-idx">01</span><span class="stack-plate-name">Cashflow</span></a>' +
+              '<a class="stack-plate" href="#/plan" data-route="/plan" style="--idx:1;--plate-accent:#30d158;--plate-glow:rgba(48,209,88,0.38)"><span class="stack-plate-idx">02</span><span class="stack-plate-name">Safety Fund</span></a>' +
+              '<a class="stack-plate" href="#/goals" data-route="/goals" style="--idx:2;--plate-accent:#0a84ff;--plate-glow:rgba(10,132,255,0.45)"><span class="stack-plate-idx">03</span><span class="stack-plate-name">SIP Growth</span></a>' +
+              '<a class="stack-plate" href="#/plan" data-route="/plan" style="--idx:3;--plate-accent:#5ac8fa;--plate-glow:rgba(90,200,250,0.42)"><span class="stack-plate-idx">04</span><span class="stack-plate-name">Tax Shield</span></a>' +
+              '<a class="stack-plate" href="#/afford" data-route="/afford" style="--idx:4;--plate-accent:#e4ba64;--plate-glow:rgba(228,186,100,0.45)"><span class="stack-plate-idx">05</span><span class="stack-plate-name">Goals &amp; Buys</span></a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="stack-list">' +
+            '<a class="stack-item" href="#/afford" data-route="/afford"><span style="display:flex;align-items:center;gap:10px;"><span class="stack-dot" style="background:#e4ba64"></span><span><strong>05 · Goals &amp; Purchases</strong><br><span class="muted" style="font-size:12px;">Safe-to-buy checks &amp; No-Cost EMI truth</span></span></span><span class="gold">→</span></a>' +
+            '<a class="stack-item" href="#/plan" data-route="/plan"><span style="display:flex;align-items:center;gap:10px;"><span class="stack-dot" style="background:#5ac8fa"></span><span><strong>04 · Tax Shield</strong><br><span class="muted" style="font-size:12px;">FY 2025-26 Old vs New regime estimator</span></span></span><span class="accent-2">→</span></a>' +
+            '<a class="stack-item" href="#/goals" data-route="/goals"><span style="display:flex;align-items:center;gap:10px;"><span class="stack-dot" style="background:#0a84ff"></span><span><strong>03 · SIP Compounding</strong><br><span class="muted" style="font-size:12px;">Monthly &amp; step-up wealth projections</span></span></span><span class="accent">→</span></a>' +
+            '<a class="stack-item" href="#/plan" data-route="/plan"><span style="display:flex;align-items:center;gap:10px;"><span class="stack-dot" style="background:#30d158"></span><span><strong>02 · Safety Reserve</strong><br><span class="muted" style="font-size:12px;">6-month emergency runway protection</span></span></span><span class="ok">→</span></a>' +
+            '<a class="stack-item" href="#/budget" data-route="/budget"><span style="display:flex;align-items:center;gap:10px;"><span class="stack-dot" style="background:#94a3b8"></span><span><strong>01 · Monthly Cashflow</strong><br><span class="muted" style="font-size:12px;">Needs / Wants / Save &amp; daily limit</span></span></span><span class="muted">→</span></a>' +
           '</div>' +
         '</div>' +
       '</section>' +
@@ -6399,6 +6681,18 @@ window.hydrateVoultAssets = function () {
       bindEvents(route);
       initScrollEffects();
       initHeroCockpit();
+      var expToggle = document.getElementById('explode-toggle');
+      var expBandInit = document.getElementById('exploded-stack');
+      if (expToggle && expBandInit && !expToggle.__bound) {
+        expToggle.__bound = true;
+        expToggle.addEventListener('click', function () {
+          var cur = parseFloat(getComputedStyle(expBandInit).getPropertyValue('--explode')) || 0;
+          var next = cur > 0.55 ? '0' : '1';
+          expBandInit.setAttribute('data-manual', '1');
+          expBandInit.style.setProperty('--explode', next);
+          expToggle.textContent = next === '1' ? 'Stack Layers' : 'Explode Layers';
+        });
+      }
       updateScrollFx();
 
       // Restore focus smoothly for live inputs
