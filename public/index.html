@@ -5040,38 +5040,49 @@ window.hydrateVoultAssets = function () {
         '<div class="page-banner-content">' +
           '<div class="label accent">Monthly Cashflow</div>' +
           '<h1>Budget &amp; Safe-to-Spend</h1>' +
-          '<p>Customize your Needs / Wants / Save split, toggle irregular-income buffering, track remaining discretionary spend, and export locally.</p>' +
+          '<p>Enter your monthly income, pick or adjust a Needs / Wants / Save split, and see exactly how much you can safely spend today.</p>' +
         '</div>' +
       '</div>' +
       '<div class="grid-12">' +
         '<div class="card col-6 reveal">' +
           '<h2 class="section-title">Needs / Wants / Save Split</h2>' +
-          '<div style="display:flex;flex-direction:column;gap:18px;margin-top:16px;">' +
-            '<div class="field"><label>Needs: <strong class="tabular">' + state.split.needs + '% (' + inr(amts.needs) + ')</strong></label><input id="bd-n" type="range" min="0" max="100" value="' + state.split.needs + '" /></div>' +
-            '<div class="field"><label>Wants: <strong class="accent-2 tabular">' + state.split.wants + '% (' + inr(amts.wants) + ')</strong></label><input id="bd-w" type="range" min="0" max="100" value="' + state.split.wants + '" /></div>' +
-            '<div class="field"><label>Save &amp; Invest: <strong class="gold tabular">' + state.split.save + '% (' + inr(amts.save) + ')</strong></label><input id="bd-s" type="range" min="0" max="100" value="' + state.split.save + '" /></div>' +
+          '<div class="field" style="margin:12px 0 14px;">' +
+            '<label for="bd-sal">Monthly Income (₹)</label>' +
+            '<input id="bd-sal" type="number" min="0" value="' + state.salary + '" placeholder="e.g. 50000" />' +
+            '<span class="muted" style="font-size:11.5px;margin-top:4px;display:block;">Synced across Home, Wealth Plan &amp; Budget.' + (state.irregularIncome ? ' Using <strong>' + inr(eff) + '/mo</strong> after 20% safety buffer.' : '') + '</span>' +
           '</div>' +
-          '<div class="bar" style="margin:20px 0 16px;height:14px;">' +
+          '<div class="chip-row" style="margin-bottom:14px;">' +
+            '<button type="button" class="chip' + (state.split.needs === 50 && state.split.wants === 30 && state.split.save === 20 ? ' active' : '') + '" data-bd-preset="50,30,20">50 / 30 / 20 · Balanced</button>' +
+            '<button type="button" class="chip' + (state.split.needs === 60 && state.split.wants === 20 && state.split.save === 20 ? ' active' : '') + '" data-bd-preset="60,20,20">60 / 20 / 20 · Tight</button>' +
+            '<button type="button" class="chip' + (state.split.needs === 40 && state.split.wants === 20 && state.split.save === 40 ? ' active' : '') + '" data-bd-preset="40,20,40">40 / 20 / 40 · High Saver</button>' +
+          '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:16px;margin-top:10px;">' +
+            '<div class="field"><label>Needs (rent, bills, food): <strong class="tabular">' + state.split.needs + '% (' + inr(amts.needs) + ')</strong></label><input id="bd-n" type="range" min="0" max="100" value="' + state.split.needs + '" /></div>' +
+            '<div class="field"><label>Wants (shopping, dining, fun): <strong class="accent-2 tabular">' + state.split.wants + '% (' + inr(amts.wants) + ')</strong></label><input id="bd-w" type="range" min="0" max="100" value="' + state.split.wants + '" /></div>' +
+            '<div class="field"><label>Save &amp; Invest (SIP, FD, goals): <strong class="gold tabular">' + state.split.save + '% (' + inr(amts.save) + ')</strong></label><input id="bd-s" type="range" min="0" max="100" value="' + state.split.save + '" /></div>' +
+          '</div>' +
+          '<div class="bar" style="margin:18px 0 14px;height:14px;">' +
             '<div style="width:' + state.split.needs + '%;background:#454b5e;"></div>' +
             '<div style="width:' + state.split.wants + '%;background:#38bdf8;"></div>' +
             '<div style="width:' + state.split.save + '%;background:linear-gradient(90deg,#0a84ff,#e5b85c);"></div>' +
           '</div>' +
-          '<label class="check-row"><input type="checkbox" id="bd-irr"' + (state.irregularIncome ? ' checked' : '') + ' /><span><strong>Irregular / Freelance Income Mode</strong> — applies a 20% safety buffer (' + inr(eff) + '/mo baseline).</span></label>' +
+          '<label class="check-row"><input type="checkbox" id="bd-irr"' + (state.irregularIncome ? ' checked' : '') + ' /><span><strong>Irregular / Freelance Income Mode</strong> — keeps a 20% safety buffer (' + inr(eff) + '/mo baseline).</span></label>' +
         '</div>' +
 
-        '<div class="card card-gold col-6 reveal reveal-delay-1">' +
+        '<div class="card card-gold col-6 reveal reveal-delay-1" id="bd-safe-card">' +
           '<div class="label gold">Live Discretionary Limit</div>' +
           '<h2 class="section-title">Safe-to-Spend Today</h2>' +
           '<div class="metric-lg tabular ' + (safe.isOver ? 'danger' : 'accent-2') + '" style="margin:12px 0 6px;">' + inr(safe.daily) + ' <span style="font-size:18px;color:var(--muted);font-weight:500;">/ day</span></div>' +
-          '<p class="muted" style="margin:0 0 18px;font-size:13.5px;">Remaining Wants: <strong style="color:var(--text);">' + inr(safe.remaining) + '</strong> across ' + state.daysLeft + ' days left.</p>' +
-          '<div class="grid-12" style="gap:12px;margin-bottom:20px;">' +
-            '<div class="field col-6"><label>Wants Spent This Month (₹)</label><input id="bd-spent" type="number" min="0" value="' + state.spentThisMonth + '" /></div>' +
-            '<div class="field col-6"><label>Days Left in Month</label><input id="bd-days" type="number" min="1" max="31" value="' + state.daysLeft + '" /></div>' +
+          '<p class="muted" style="margin:0 0 16px;font-size:13.5px;">(' + inr(amts.wants) + ' Wants budget − ' + inr(state.spentThisMonth) + ' spent) ÷ ' + state.daysLeft + ' days = <strong style="color:var(--text);">' + inr(safe.remaining) + ' left</strong></p>' +
+          '<div class="grid-12" style="gap:12px;margin-bottom:18px;">' +
+            '<div class="field col-6"><label for="bd-spent">Wants Spent This Month (₹)</label><input id="bd-spent" type="number" min="0" value="' + state.spentThisMonth + '" /></div>' +
+            '<div class="field col-6"><label for="bd-days">Days Left in Month</label><input id="bd-days" type="number" min="1" max="31" value="' + state.daysLeft + '" /></div>' +
           '</div>' +
           '<div class="btn-row">' +
-            '<button class="btn btn-primary btn-sm" id="exp-json" type="button">Export JSON Backup</button>' +
-            '<button class="btn btn-secondary btn-sm" id="exp-csv" type="button">Export CSV Sheet</button>' +
+            '<button class="btn btn-primary btn-sm" id="bd-update" type="button">Update Budget</button>' +
+            '<button class="btn btn-secondary btn-sm" id="exp-csv" type="button">Download for Excel (.csv)</button>' +
           '</div>' +
+          '<div class="muted" style="font-size:11.5px;margin-top:10px;">Your budget saves automatically in this browser and syncs to your cloud Account when signed in.</div>' +
         '</div>' +
       '</div>'
     );
@@ -5763,15 +5774,39 @@ window.hydrateVoultAssets = function () {
         var lbl = e.target.previousElementSibling;
         if (lbl) lbl.innerHTML = 'Save &amp; Invest: <strong class="gold tabular">' + e.target.value + '%</strong>';
       });
+      on('bd-sal', 'input', function (e) { state.salary = Math.max(0, Number(e.target.value) || 0); saveState(); render(); });
+      document.querySelectorAll('[data-bd-preset]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var parts = chip.getAttribute('data-bd-preset').split(',').map(Number);
+          state.split = { needs: parts[0], wants: parts[1], save: parts[2] };
+          saveState();
+          render(false);
+        });
+      });
       on('bd-irr', 'change', function (e) { state.irregularIncome = e.target.checked; saveState(); render(); });
       on('bd-spent', 'input', function (e) { state.spentThisMonth = Math.max(0, Number(e.target.value) || 0); saveState(); render(); });
       on('bd-days', 'input', function (e) { state.daysLeft = clamp(Number(e.target.value) || 1, 1, 31); saveState(); render(); });
-      on('exp-json', 'click', function () {
-        var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url; a.download = 'voult-local-state.json'; a.click();
-        URL.revokeObjectURL(url);
+      on('bd-update', 'click', function () {
+        var salEl = document.getElementById('bd-sal');
+        var spEl = document.getElementById('bd-spent');
+        var dEl = document.getElementById('bd-days');
+        if (salEl) state.salary = Math.max(0, Number(salEl.value) || 0);
+        if (spEl) state.spentThisMonth = Math.max(0, Number(spEl.value) || 0);
+        if (dEl) state.daysLeft = clamp(Number(dEl.value) || 1, 1, 31);
+        saveState();
+        render(false);
+        var toast = document.getElementById('voult-toast');
+        if (toast) {
+          toast.textContent = 'Budget updated ✓';
+          toast.classList.add('show');
+          setTimeout(function () { toast.classList.remove('show'); }, 2000);
+        }
+        var card = document.getElementById('bd-safe-card');
+        if (card) {
+          card.classList.remove('ai-pulse');
+          void card.offsetWidth;
+          card.classList.add('ai-pulse');
+        }
       });
       on('exp-csv', 'click', function () {
         var eff = calcEffectiveIncome(state.salary, state.irregularIncome);
