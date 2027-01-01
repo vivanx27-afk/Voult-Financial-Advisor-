@@ -3008,6 +3008,335 @@ html[data-theme="light"] .stack-plate {
   background: rgba(255, 255, 255, 0.06);
 }
 .stack-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+/* ==========================================================================
+   OPTION A: EDITORIAL CHAPTER BAND + INTERACTIVE WEALTH BOX BUILDER
+             + MACRO BENTO SHOWCASE (Inspired by cinematic launch storytelling)
+   ========================================================================== */
+.ed-chapter {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  min-height: 410px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #040509;
+  margin-bottom: 24px;
+  padding: 68px max(24px, calc(50vw - 622px));
+}
+.ed-chapter-bg {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  opacity: 0.42;
+  filter: saturate(1.1) contrast(1.08);
+  pointer-events: none;
+  will-change: transform;
+}
+.ed-chapter-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(96deg, rgba(3, 4, 8, 0.94) 0%, rgba(3, 4, 8, 0.72) 48%, rgba(3, 4, 8, 0.28) 100%),
+    linear-gradient(180deg, #000 0%, transparent 18%, transparent 82%, #000 100%);
+  pointer-events: none;
+}
+html[data-theme="light"] .ed-chapter-scrim {
+  background:
+    linear-gradient(96deg, rgba(8, 12, 22, 0.90) 0%, rgba(8, 12, 22, 0.68) 48%, rgba(8, 12, 22, 0.26) 100%),
+    linear-gradient(180deg, #edf0f6 0%, transparent 16%, transparent 84%, #edf0f6 100%);
+}
+.ed-chapter-num {
+  position: absolute;
+  right: max(18px, calc(50vw - 610px));
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(7rem, 19vw, 15rem);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(228, 186, 100, 0.22);
+  pointer-events: none;
+  user-select: none;
+}
+.ed-chapter-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+}
+.ed-chapter-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 14px;
+}
+.ed-chapter-title {
+  margin: 0;
+  font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+  color: #f5f5f7;
+  text-transform: uppercase;
+}
+.ed-chapter-copy {
+  margin: 16px 0 0;
+  font-size: 15.5px;
+  line-height: 1.58;
+  color: rgba(245, 245, 247, 0.78);
+  max-width: 44ch;
+}
+.ed-chapter-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 3;
+}
+.ed-chapter-rail i {
+  display: block;
+  height: 100%;
+  width: var(--chap-p, 35%);
+  background: linear-gradient(90deg, var(--accent), var(--gold-bright));
+  transition: width 180ms ease-out;
+}
+@media (max-width: 720px) {
+  .ed-chapter { min-height: 310px; padding: 48px 18px; }
+  .ed-chapter-num { font-size: 6.5rem; right: 10px; top: 26%; }
+  .ed-chapter-title { font-size: 2.35rem; }
+}
+
+/* Interactive Split-Screen "Build Your Wealth Box" */
+.wb-section {
+  border-radius: 30px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--specular), var(--shadow-lg);
+  padding: 34px 32px 28px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+@media (max-width: 720px) { .wb-section { padding: 22px 16px 20px; border-radius: 24px; } }
+.wb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.wb-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 24px;
+  align-items: stretch;
+}
+@media (max-width: 960px) { .wb-grid { grid-template-columns: 1fr; } }
+.wb-blocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 520px) { .wb-blocks { grid-template-columns: 1fr; } }
+.wb-item {
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface-2);
+  padding: 13px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+.wb-item:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+.wb-item.active {
+  border-color: var(--wb-color, var(--accent));
+  background: rgba(10, 132, 255, 0.10);
+  box-shadow: 0 0 0 1px var(--wb-color, var(--accent)), 0 12px 26px rgba(0, 0, 0, 0.22);
+}
+html[data-theme="light"] .wb-item.active { background: rgba(0, 113, 227, 0.08); }
+.wb-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.wb-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--wb-color, var(--accent-2));
+  flex-shrink: 0;
+}
+html[data-theme="light"] .wb-icon { background: rgba(15, 23, 42, 0.06); }
+.wb-check {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  color: transparent;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+.wb-item.active .wb-check {
+  background: var(--wb-color, var(--accent));
+  border-color: var(--wb-color, var(--accent));
+  color: #060912;
+  font-weight: 800;
+}
+.wb-item-title { font-size: 14px; font-weight: 600; letter-spacing: -0.015em; }
+.wb-item-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 11.5px; color: var(--muted); }
+.wb-item-amt { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* Right side live stacked Vault preview */
+.wb-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 24px;
+  border: 1px solid var(--border-strong);
+  background: radial-gradient(ellipse 80% 60% at 50% 35%, rgba(10, 132, 255, 0.14), rgba(228, 186, 100, 0.06) 52%, rgba(6, 8, 14, 0.92) 95%);
+  padding: 20px 18px 16px;
+  min-height: 360px;
+}
+html[data-theme="light"] .wb-preview {
+  background: radial-gradient(ellipse 80% 60% at 50% 35%, rgba(0, 113, 227, 0.12), rgba(184, 130, 24, 0.08) 55%, #eef2f8 95%);
+}
+.wb-tray-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 18px 8px 16px;
+  gap: 6px;
+}
+.wb-slab {
+  width: min(100%, 300px);
+  padding: 10px 15px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 4px solid var(--wb-color, var(--accent));
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(12, 16, 26, 0.80));
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f5f5f7;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.34);
+  animation: wbSlabDrop 320ms cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+html[data-theme="light"] .wb-slab {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+}
+@keyframes wbSlabDrop {
+  from { opacity: 0; transform: translateY(-16px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.wb-empty { font-size: 13px; color: var(--muted); text-align: center; padding: 36px 14px; }
+.wb-total-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: rgba(8, 12, 22, 0.86);
+  border: 1px solid rgba(228, 186, 100, 0.34);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+  margin-bottom: 12px;
+}
+html[data-theme="light"] .wb-total-bar { background: #ffffff; border-color: rgba(184, 130, 24, 0.38); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1); }
+.wb-tot-k { font-size: 10.5px; color: var(--muted); }
+.wb-tot-v { font-size: 15px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Macro Bento Showcase Grid */
+.macro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 26px;
+}
+@media (max-width: 900px) { .macro-grid { grid-template-columns: 1fr; gap: 14px; } }
+.macro-card {
+  position: relative;
+  min-height: 290px;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #06080f;
+  text-decoration: none;
+  color: #f5f5f7;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
+}
+.macro-card:hover { transform: translateY(-4px); border-color: rgba(228, 186, 100, 0.55); }
+.macro-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+  pointer-events: none;
+}
+.macro-card:hover img { transform: scale(1.07); opacity: 0.88; }
+.macro-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 6, 12, 0.52) 0%, rgba(4, 6, 12, 0.18) 42%, rgba(4, 6, 12, 0.90) 100%);
+  pointer-events: none;
+}
+.macro-top, .macro-bot { position: relative; z-index: 2; }
+.macro-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+.macro-title {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+.macro-desc { font-size: 13px; color: rgba(245, 245, 247, 0.82); margin: 0; line-height: 1.45; }
 </style>
 </head>
 <body>
@@ -4428,6 +4757,19 @@ window.hydrateVoultAssets = function () {
       expBand.style.setProperty('--explode', reducedMotion ? '1' : ep.toFixed(3));
     }
 
+    // 3c. Editorial Chapter Band parallax & bottom scroll progress rail
+    var edBand = document.getElementById('editorial-chapter');
+    if (edBand) {
+      var cr = edBand.getBoundingClientRect();
+      var cvh = window.innerHeight || 800;
+      var cp = Math.max(0, Math.min(1, (cvh - cr.top) / (cvh + cr.height)));
+      edBand.style.setProperty('--chap-p', (cp * 100).toFixed(1) + '%');
+      var edBg = edBand.querySelector('.ed-chapter-bg');
+      if (edBg && !reducedMotion) {
+        edBg.style.transform = 'translate3d(0, ' + ((cp - 0.5) * 44).toFixed(1) + 'px, 0) scale(1.06)';
+      }
+    }
+
     // 4. Scroll-scrubbed horizontal marquee ribbon
     var mTrack = document.querySelector('.marquee-track');
     if (mTrack) {
@@ -5143,6 +5485,71 @@ window.hydrateVoultAssets = function () {
             '<a class="stack-item" href="#/budget" data-route="/budget"><span style="display:flex;align-items:center;gap:10px;"><span class="stack-dot" style="background:#94a3b8"></span><span><strong>01 · Monthly Cashflow</strong><br><span class="muted" style="font-size:12px;">Needs / Wants / Save &amp; daily limit</span></span></span><span class="muted">→</span></a>' +
           '</div>' +
         '</div>' +
+      '</section>' +
+
+      /* === FULL-BLEED EDITORIAL CHAPTER BAND (03 // DISCIPLINE) === */
+      '<section id="editorial-chapter" class="ed-chapter reveal">' +
+        '<img class="ed-chapter-bg" src="/assets/compounding.jpg" alt="" aria-hidden="true" loading="lazy" />' +
+        '<div class="ed-chapter-scrim" aria-hidden="true"></div>' +
+        '<div class="ed-chapter-num" aria-hidden="true">03</div>' +
+        '<div class="ed-chapter-inner">' +
+          '<div class="ed-chapter-kicker">Chapter 03 // The Discipline</div>' +
+          '<h2 class="ed-chapter-title">Quiet habits.<br>Loud compounding.</h2>' +
+          '<p class="ed-chapter-copy">Great wealth plans aren\'t complicated spreadsheets. They\'re a few automated layers stacked in the right order — safety first, tax awareness next, long-term compounding on top.</p>' +
+        '</div>' +
+        '<div class="ed-chapter-rail" aria-hidden="true"><i></i></div>' +
+      '</section>' +
+
+      /* === INTERACTIVE "BUILD YOUR WEALTH BOX" SPLIT-SCREEN BUILDER === */
+      '<section id="wealth-builder" class="wb-section reveal">' +
+        '<div class="wb-head">' +
+          '<div>' +
+            '<div class="label gold">Chapter 04 // Interactive Builder</div>' +
+            '<h2 class="section-title-lg" style="margin:4px 0 0;">Build Your Wealth Box.</h2>' +
+            '<p class="muted" style="margin:6px 0 0;font-size:14px;">Toggle the layers you want and watch your monthly plan and 10-year corpus stack live.</p>' +
+          '</div>' +
+          '<span class="pill pill-accent tabular">Based on ' + inr(state.salary || 75000) + '/mo</span>' +
+        '</div>' +
+        '<div class="wb-grid">' +
+          '<div class="wb-blocks" id="wb-blocks"></div>' +
+          '<div class="wb-preview">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+              '<span class="label" style="margin:0;">Your Live Stack</span>' +
+              '<span class="pill pill-gold tabular" id="wb-count">0 layers</span>' +
+            '</div>' +
+            '<div class="wb-tray-stage" id="wb-tray"></div>' +
+            '<div>' +
+              '<div class="wb-total-bar">' +
+                '<div><div class="wb-tot-k">Monthly Plan</div><div class="wb-tot-v accent-2" id="wb-tot-mo">₹0</div></div>' +
+                '<div><div class="wb-tot-k">10-Yr Corpus</div><div class="wb-tot-v gold" id="wb-tot-fv">₹0</div></div>' +
+                '<div><div class="wb-tot-k">Safety Score</div><div class="wb-tot-v ok" id="wb-tot-sc">0/100</div></div>' +
+              '</div>' +
+              '<button type="button" class="btn btn-primary" id="wb-apply" style="width:100%;">Apply to My Wealth Plan →</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+
+      /* === MACRO BENTO SHOWCASE GRID === */
+      '<section class="macro-grid reveal" aria-label="Explore core modules">' +
+        '<a class="macro-card" href="#/goals" data-route="/goals">' +
+          '<img src="/assets/compounding.jpg" alt="Compounding growth blocks" loading="lazy" />' +
+          '<div class="macro-scrim"></div>' +
+          '<div class="macro-top"><span>01 · Wealth</span><span>↗</span></div>' +
+          '<div class="macro-bot"><h3 class="macro-title">Compounding</h3><p class="macro-desc">Flat vs Step-Up SIP curves &amp; Rule of 72 intuition.</p></div>' +
+        '</a>' +
+        '<a class="macro-card" href="#/shield" data-route="/shield">' +
+          '<img src="/assets/shield-macro.jpg" alt="Vault protection shield" loading="lazy" />' +
+          '<div class="macro-scrim"></div>' +
+          '<div class="macro-top"><span>02 · Defense</span><span>↗</span></div>' +
+          '<div class="macro-bot"><h3 class="macro-title">Scam Shield</h3><p class="macro-desc">Browser-only SMS, UPI handle &amp; link risk checker.</p></div>' +
+        '</a>' +
+        '<a class="macro-card" href="#/news" data-route="/news">' +
+          '<img src="/assets/markets-macro.jpg" alt="Global markets ribbons" loading="lazy" />' +
+          '<div class="macro-scrim"></div>' +
+          '<div class="macro-top"><span>03 · Pulse</span><span>↗</span></div>' +
+          '<div class="macro-bot"><h3 class="macro-title">Live Markets</h3><p class="macro-desc">Daily Dow Jones, Nasdaq, NIFTY 50 &amp; SENSEX charts.</p></div>' +
+        '</a>' +
       '</section>' +
 
       /* === STICKY SPLIT SHOWCASE — 5 PLANNING PILLARS === */
@@ -6661,6 +7068,105 @@ window.hydrateVoultAssets = function () {
     }
   }
 
+  function initWealthBuilder() {
+    var blocksEl = document.getElementById('wb-blocks');
+    var trayEl = document.getElementById('wb-tray');
+    if (!blocksEl || !trayEl) return;
+    if (blocksEl.getAttribute('data-wb-bound') === '1') return;
+    blocksEl.setAttribute('data-wb-bound', '1');
+
+    var sal = Math.max(15000, Number(state.salary) || 75000);
+    var LAYERS = [
+      { id: 'emergency', name: 'Emergency Reserve', desc: '6m safety cushion', pct: 12, color: '#30d158', invest: false, score: 25, icon: '<path d="M12 3l8 4v5c0 4.8-3.4 8-8 9-4.6-1-8-4.2-8-9V7l8-4z"/>' },
+      { id: 'index',     name: 'Index Fund SIP',    desc: 'Core long-term equity', pct: 18, color: '#0a84ff', invest: true,  score: 18, icon: '<path d="M4 17l5-5 4 4 7-7"/><path d="M15 9h5v5"/>' },
+      { id: 'tax80c',    name: '80C Tax Saver',     desc: 'PPF / ELSS / NPS', pct: 10, color: '#5ac8fa', invest: true,  score: 15, icon: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/>' },
+      { id: 'gold',      name: 'Gold Hedge',        desc: 'Inflation buffer', pct: 5,  color: '#e4ba64', invest: true,  score: 8,  icon: '<polygon points="12 3 20 8.5 20 15.5 12 21 4 15.5 4 8.5 12 3"/>' },
+      { id: 'health',    name: 'Health Cover',      desc: 'Hospital bill shield', pct: 3,  color: '#34d399', invest: false, score: 16, icon: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>' },
+      { id: 'term',      name: 'Term Life Cover',   desc: 'Income protection', pct: 2,  color: '#a78bfa', invest: false, score: 12, icon: '<circle cx="12" cy="8" r="3"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/>' },
+      { id: 'goals',     name: 'Goal Bucket',       desc: 'Car / travel fund', pct: 8,  color: '#f59e0b', invest: false, score: 6,  icon: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>' },
+      { id: 'scam',      name: 'Scam Shield',       desc: 'Free local defense', pct: 0,  color: '#38bdf8', invest: false, score: 10, icon: '<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>' }
+    ];
+    var selected = { emergency: true, index: true, tax80c: true, health: true };
+
+    function fmtK(n) {
+      if (n >= 1e7) return '₹' + (n / 1e7).toFixed(2) + ' Cr';
+      if (n >= 1e5) return '₹' + (n / 1e5).toFixed(1) + ' L';
+      return inr(Math.round(n));
+    }
+
+    function renderWB() {
+      var activeList = LAYERS.filter(function (l) { return !!selected[l.id]; });
+      blocksEl.innerHTML = LAYERS.map(function (l) {
+        var amt = Math.round(sal * l.pct / 100);
+        var isOn = !!selected[l.id];
+        return (
+          '<button type="button" class="wb-item' + (isOn ? ' active' : '') + '" data-wb-id="' + l.id + '" style="--wb-color:' + l.color + '">' +
+            '<div class="wb-item-top">' +
+              '<span class="wb-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + l.icon + '</svg></span>' +
+              '<span class="wb-check">✓</span>' +
+            '</div>' +
+            '<div class="wb-item-title">' + esc(l.name) + '</div>' +
+            '<div class="wb-item-meta"><span>' + esc(l.desc) + '</span><span class="wb-item-amt">' + (l.pct === 0 ? 'Free' : fmtK(amt)) + '</span></div>' +
+          '</button>'
+        );
+      }).join('');
+
+      blocksEl.querySelectorAll('[data-wb-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-wb-id');
+          selected[id] = !selected[id];
+          renderWB();
+        });
+      });
+
+      var totalPct = 0, investMonthly = 0, score = 0;
+      activeList.forEach(function (l) {
+        totalPct += l.pct;
+        if (l.invest) investMonthly += Math.round(sal * l.pct / 100);
+        score += l.score;
+      });
+      var monthlyTotal = Math.round(sal * totalPct / 100);
+      var r = 0.12 / 12;
+      var fv10 = investMonthly > 0 ? investMonthly * ((Math.pow(1 + r, 120) - 1) / r) * (1 + r) : 0;
+      score = Math.min(100, score);
+
+      trayEl.innerHTML = activeList.length
+        ? activeList.slice().reverse().map(function (l) {
+            var amt = Math.round(sal * l.pct / 100);
+            return '<div class="wb-slab" style="--wb-color:' + l.color + '"><span>' + esc(l.name) + '</span><span class="tabular" style="opacity:0.86;">' + (l.pct === 0 ? 'Active' : fmtK(amt) + '/mo') + '</span></div>';
+          }).join('')
+        : '<div class="wb-empty">Tap layers on the left to build your personalized stack.</div>';
+
+      var cnt = document.getElementById('wb-count');
+      var tMo = document.getElementById('wb-tot-mo');
+      var tFv = document.getElementById('wb-tot-fv');
+      var tSc = document.getElementById('wb-tot-sc');
+      if (cnt) cnt.textContent = activeList.length + (activeList.length === 1 ? ' layer' : ' layers');
+      if (tMo) tMo.textContent = fmtK(monthlyTotal);
+      if (tFv) tFv.textContent = fv10 > 0 ? fmtK(fv10) : '₹0';
+      if (tSc) tSc.textContent = score + '/100';
+    }
+
+    renderWB();
+
+    var applyBtn = document.getElementById('wb-apply');
+    if (applyBtn) {
+      applyBtn.addEventListener('click', function () {
+        var savePct = 0;
+        LAYERS.forEach(function (l) { if (selected[l.id] && (l.invest || l.id === 'emergency' || l.id === 'goals')) savePct += l.pct; });
+        var clampedSave = clamp(savePct || 20, 10, 60);
+        var needs = clamp(Math.round((100 - clampedSave) * 0.62), 20, 65);
+        state.split = { needs: needs, wants: 100 - clampedSave - needs, save: clampedSave };
+        state.checklist.healthCover = !!selected.health;
+        state.checklist.termCover = !!selected.term;
+        state.checklist.taxRegime = !!selected.tax80c;
+        saveState();
+        showToast('Wealth Box applied to your plan ✓');
+        navigateTo('/plan', true);
+      });
+    }
+  }
+
   function render(animatePage) {
     try {
       // Preserve focus & cursor when live-typing inside numeric/text inputs
@@ -6713,6 +7219,7 @@ window.hydrateVoultAssets = function () {
       bindEvents(route);
       initScrollEffects();
       initHeroCockpit();
+      initWealthBuilder();
       var expToggle = document.getElementById('explode-toggle');
       var expBandInit = document.getElementById('exploded-stack');
       if (expToggle && expBandInit && !expToggle.__bound) {
