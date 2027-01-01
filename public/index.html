@@ -3337,6 +3337,168 @@ html[data-theme="light"] .wb-total-bar { background: #ffffff; border-color: rgba
   text-transform: uppercase;
 }
 .macro-desc { font-size: 13px; color: rgba(245, 245, 247, 0.82); margin: 0; line-height: 1.45; }
+/* ==========================================================================
+   VIDEO-STYLE PINNED SCROLL CHOREOGRAPHY:
+   Chapter Scroll-Spy · Pinned Exploded→Orbit→Sealed Vault · Split Parallax
+   ========================================================================== */
+.chap-spy {
+  position: fixed;
+  top: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 240;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(8, 10, 16, 0.76);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms ease, top 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+.chap-spy.show { opacity: 1; pointer-events: auto; }
+.nav-wrap.scrolled ~ .container .chap-spy { top: 68px; }
+html[data-theme="light"] .chap-spy { background: rgba(255, 255, 255, 0.88); border-color: rgba(15, 23, 42, 0.12); box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12); }
+.chap-spy button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 180ms ease, background 180ms ease;
+}
+.chap-spy button:hover { color: var(--text); }
+.chap-spy button.active {
+  color: #fff;
+  background: linear-gradient(90deg, rgba(10, 132, 255, 0.36), rgba(228, 186, 100, 0.28));
+}
+html[data-theme="light"] .chap-spy button.active { color: #0f172a; background: rgba(0, 113, 227, 0.14); }
+.chap-spy-fill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--gold-bright));
+  pointer-events: none;
+}
+@media (max-width: 820px) { .chap-spy { display: none; } }
+
+/* Pinned Exploded -> Orbit -> Sealed Vault Runway */
+.exploded-runway {
+  position: relative;
+  height: 205vh;
+  margin-bottom: 24px;
+}
+.exploded-runway .exploded-band {
+  position: sticky;
+  top: 84px;
+  margin-bottom: 0;
+  will-change: transform;
+}
+@media (max-width: 720px) {
+  .exploded-runway { height: 155vh; }
+  .exploded-runway .exploded-band { top: 70px; }
+}
+.exp-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.exp-phase-pill {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(228, 186, 100, 0.14);
+  border: 1px solid rgba(228, 186, 100, 0.42);
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+.exp-pct-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+  min-width: 38px;
+  text-align: right;
+}
+.exp-progress-bar {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+  margin-top: 14px;
+}
+html[data-theme="light"] .exp-progress-bar { background: rgba(15, 23, 42, 0.10); }
+.exp-progress-bar i {
+  display: block;
+  height: 100%;
+  width: var(--runway-p, 0%);
+  background: linear-gradient(90deg, var(--accent), #5ac8fa, var(--gold-bright));
+}
+.stack-3d {
+  transform: rotateX(var(--rx, 58deg)) rotateZ(var(--rz, -36deg)) scale(var(--sc, 1));
+  transition: transform 80ms linear;
+}
+.exploded-band.sealed .stack-plate {
+  border-color: rgba(228, 186, 100, 0.72);
+  box-shadow: 0 0 34px rgba(228, 186, 100, 0.24), 0 18px 40px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.stack-vault-ring {
+  position: absolute;
+  inset: -16px;
+  border-radius: 36px;
+  border: 1.5px dashed rgba(228, 186, 100, 0.5);
+  opacity: var(--seal-op, 0);
+  transform: scale(calc(1.18 - var(--seal-op, 0) * 0.18));
+  pointer-events: none;
+  box-shadow: 0 0 42px rgba(228, 186, 100, 0.18);
+  transition: opacity 160ms ease;
+}
+.stack-item.active-layer {
+  border-color: rgba(228, 186, 100, 0.58);
+  background: rgba(228, 186, 100, 0.08);
+  transform: translateX(6px);
+}
+
+/* Split-line scroll-scrubbed headline & staggered bento */
+.ed-line-l, .ed-line-r { display: block; will-change: transform; }
+.ed-chapter-num { will-change: transform; }
+.macro-card { will-change: transform; }
+
+/* Fixed subtle scroll percentage readout (desktop) */
+.scroll-pct-badge {
+  position: fixed;
+  right: 22px;
+  bottom: 72px;
+  z-index: 230;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.scroll-pct-badge.show { opacity: 0.82; }
+@media (max-width: 900px) { .scroll-pct-badge { display: none; } }
 </style>
 </head>
 <body>
@@ -4714,9 +4876,32 @@ window.hydrateVoultAssets = function () {
     var doc = document.documentElement;
     var max = Math.max(1, doc.scrollHeight - window.innerHeight);
 
-    // 1. Scroll progress rail
+    // 1. Scroll progress rail + fixed percentage counter
+    var pctAll = (scrollY / max) * 100;
     var bar = document.getElementById('scroll-progress');
-    if (bar) bar.style.width = ((scrollY / max) * 100).toFixed(1) + '%';
+    if (bar) bar.style.width = pctAll.toFixed(1) + '%';
+    var pctEl = document.getElementById('scroll-pct');
+    if (pctEl) {
+      pctEl.textContent = String(Math.round(pctAll)).padStart(2, '0') + '%';
+      pctEl.classList.toggle('show', scrollY > 120);
+    }
+
+    // 1b. Top Chapter Scroll-Spy Strip (video-style chapter tracker)
+    var spy = document.getElementById('chap-spy');
+    if (spy) {
+      spy.classList.toggle('show', scrollY > 240);
+      var spyFill = spy.querySelector('.chap-spy-fill');
+      if (spyFill) spyFill.style.width = pctAll.toFixed(1) + '%';
+      var spyIds = ['top', 'exploded-runway', 'editorial-chapter', 'wealth-builder', 'macro-bento', 'pillars'];
+      var currentSpy = 'top';
+      for (var si = 0; si < spyIds.length; si++) {
+        var sEl = document.getElementById(spyIds[si]);
+        if (sEl && sEl.getBoundingClientRect().top <= (window.innerHeight || 800) * 0.42) currentSpy = spyIds[si];
+      }
+      spy.querySelectorAll('button[data-spy]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-spy') === currentSpy);
+      });
+    }
 
     // 2. Navbar compression
     var navWrap = document.getElementById('nav-wrap');
@@ -4747,27 +4932,92 @@ window.hydrateVoultAssets = function () {
       }
     }
 
-    // 3b. Scroll-driven 3D Exploded 5-Layer Wealth Stack
+    // 3b. Pinned Scroll-Scrubbed 3D Exploded -> Orbit -> Sealed Vault Runway
+    var runway = document.getElementById('exploded-runway');
     var expBand = document.getElementById('exploded-stack');
-    if (expBand && expBand.getAttribute('data-manual') !== '1') {
-      var er = expBand.getBoundingClientRect();
-      var vh = window.innerHeight || 800;
-      var ep = (vh * 0.88 - er.top) / (vh * 0.65);
-      ep = Math.max(0, Math.min(1, ep));
-      expBand.style.setProperty('--explode', reducedMotion ? '1' : ep.toFixed(3));
+    if (runway && expBand && expBand.getAttribute('data-manual') !== '1') {
+      var rr = runway.getBoundingClientRect();
+      var totalTravel = Math.max(1, rr.height - (window.innerHeight || 800));
+      var rp = Math.max(0, Math.min(1, (-rr.top + 84) / totalTravel));
+      var explode = 0, rx = 58, rz = -36, sc = 1, sealOp = 0;
+      var phaseTxt = '01 · Stacked';
+      if (reducedMotion) {
+        explode = 0.85; phaseTxt = '02 · Exploded';
+      } else if (rp < 0.36) {
+        var t1 = rp / 0.36;
+        explode = 1.15 * (1 - Math.pow(1 - t1, 2.2));
+        rx = 58 - t1 * 6;
+        rz = -36 + t1 * 12;
+        sc = 0.96 + t1 * 0.08;
+        phaseTxt = rp < 0.06 ? '01 · Stacked' : '02 · Exploding';
+      } else if (rp < 0.68) {
+        var t2 = (rp - 0.36) / 0.32;
+        explode = 1.15;
+        rx = 52 - Math.sin(t2 * Math.PI) * 10;
+        rz = -24 + t2 * 26;
+        sc = 1.04;
+        phaseTxt = '03 · Inspecting';
+      } else {
+        var t3 = (rp - 0.68) / 0.32;
+        var ease3 = t3 * t3 * (3 - 2 * t3);
+        explode = 1.15 * (1 - ease3);
+        rx = 52 + ease3 * 8;
+        rz = 2 - ease3 * 36;
+        sc = 1.04 - ease3 * 0.08;
+        sealOp = ease3;
+        phaseTxt = t3 > 0.72 ? '04 · Sealed Box' : '04 · Sealing';
+      }
+      expBand.style.setProperty('--explode', explode.toFixed(3));
+      expBand.style.setProperty('--rx', rx.toFixed(1) + 'deg');
+      expBand.style.setProperty('--rz', rz.toFixed(1) + 'deg');
+      expBand.style.setProperty('--sc', sc.toFixed(3));
+      expBand.style.setProperty('--seal-op', sealOp.toFixed(3));
+      expBand.style.setProperty('--runway-p', (rp * 100).toFixed(1) + '%');
+      expBand.classList.toggle('sealed', sealOp > 0.6);
+
+      var phaseEl = document.getElementById('exp-phase');
+      var pctNumEl = document.getElementById('exp-pct-num');
+      if (phaseEl) phaseEl.textContent = phaseTxt;
+      if (pctNumEl) pctNumEl.textContent = String(Math.round(rp * 100)).padStart(2, '0') + '%';
+
+      // Highlight matching layer row sequentially while inspecting
+      var layerIdx = rp < 0.12 ? -1 : Math.min(4, Math.floor(((rp - 0.12) / 0.62) * 5));
+      expBand.querySelectorAll('.stack-item').forEach(function (item, idx) {
+        var orderIdx = 4 - idx; // list is ordered 05 down to 01
+        item.classList.toggle('active-layer', layerIdx >= 0 && orderIdx === layerIdx);
+      });
     }
 
-    // 3c. Editorial Chapter Band parallax & bottom scroll progress rail
+    // 3c. Editorial Chapter Band parallax, rotating numeral & split-type scrub
     var edBand = document.getElementById('editorial-chapter');
     if (edBand) {
       var cr = edBand.getBoundingClientRect();
       var cvh = window.innerHeight || 800;
       var cp = Math.max(0, Math.min(1, (cvh - cr.top) / (cvh + cr.height)));
       edBand.style.setProperty('--chap-p', (cp * 100).toFixed(1) + '%');
-      var edBg = edBand.querySelector('.ed-chapter-bg');
-      if (edBg && !reducedMotion) {
-        edBg.style.transform = 'translate3d(0, ' + ((cp - 0.5) * 44).toFixed(1) + 'px, 0) scale(1.06)';
+      if (!reducedMotion) {
+        var edBg = edBand.querySelector('.ed-chapter-bg');
+        if (edBg) edBg.style.transform = 'translate3d(0, ' + ((cp - 0.5) * 56).toFixed(1) + 'px, 0) scale(1.08)';
+        var edNum = edBand.querySelector('.ed-chapter-num');
+        if (edNum) edNum.style.transform = 'translate3d(0, calc(-50% + ' + ((cp - 0.5) * -60).toFixed(1) + 'px), 0) rotate(' + ((cp - 0.5) * 14).toFixed(1) + 'deg)';
+        var l1 = edBand.querySelector('.ed-line-l');
+        var l2 = edBand.querySelector('.ed-line-r');
+        var shift = (0.5 - cp) * 54;
+        if (l1) l1.style.transform = 'translate3d(' + (-shift * 0.65).toFixed(1) + 'px, 0, 0)';
+        if (l2) l2.style.transform = 'translate3d(' + (shift * 0.65).toFixed(1) + 'px, 0, 0)';
       }
+    }
+
+    // 3d. Macro Bento staggered velocity depth parallax
+    var mb = document.getElementById('macro-bento');
+    if (mb && !reducedMotion && window.innerWidth > 900) {
+      var mr = mb.getBoundingClientRect();
+      var mvh = window.innerHeight || 800;
+      var mp = Math.max(-1, Math.min(1, (mr.top + mr.height * 0.5 - mvh * 0.5) / mvh));
+      var mCards = mb.querySelectorAll('.macro-card');
+      if (mCards[0]) mCards[0].style.transform = 'translate3d(0, ' + (mp * 34).toFixed(1) + 'px, 0)';
+      if (mCards[1]) mCards[1].style.transform = 'translate3d(0, ' + (mp * 4).toFixed(1) + 'px, 0)';
+      if (mCards[2]) mCards[2].style.transform = 'translate3d(0, ' + (mp * -34).toFixed(1) + 'px, 0)';
     }
 
     // 4. Scroll-scrubbed horizontal marquee ribbon
@@ -5050,6 +5300,18 @@ window.hydrateVoultAssets = function () {
         '<button type="button" class="chapter-dot" data-jump="buy-timeline" title="Purchase Planner"></button>' +
         '<button type="button" class="chapter-dot" data-jump="pillars" title="5-Pillar Planning"></button>' +
       '</nav>' +
+
+      /* === VIDEO-STYLE TOP CHAPTER SCROLL-SPY STRIP === */
+      '<nav class="chap-spy" id="chap-spy" aria-label="Page chapters">' +
+        '<button type="button" class="active" data-spy="top">01. Hero</button>' +
+        '<button type="button" data-spy="exploded-runway">02. Stack</button>' +
+        '<button type="button" data-spy="editorial-chapter">03. Craft</button>' +
+        '<button type="button" data-spy="wealth-builder">04. Build</button>' +
+        '<button type="button" data-spy="macro-bento">05. Modules</button>' +
+        '<button type="button" data-spy="pillars">06. Pillars</button>' +
+        '<i class="chap-spy-fill"></i>' +
+      '</nav>' +
+      '<div class="scroll-pct-badge" id="scroll-pct" aria-hidden="true">00%</div>' +
 
       /* === FULL-BLEED LOW-KEY CINEMA HERO === */
       '<section id="top" class="hero">' +
@@ -5458,18 +5720,24 @@ window.hydrateVoultAssets = function () {
         '</div>' +
       '</section>' +
 
-      /* === SCROLL-DRIVEN 3D EXPLODED 5-LAYER WEALTH STACK === */
+      /* === PINNED SCROLL-SCRUBBED 3D EXPLODED → SEALED VAULT RUNWAY === */
+      '<div id="exploded-runway" class="exploded-runway">' +
       '<section id="exploded-stack" class="exploded-band reveal">' +
         '<div class="exploded-head">' +
           '<div>' +
-            '<div class="label gold">Architecture · Scroll to Explode</div>' +
+            '<div class="label gold">Chapter 02 // Scroll-Scrubbed Architecture</div>' +
             '<h2 class="section-title-lg" style="margin:4px 0 0;">Your Wealth Stack, Layered.</h2>' +
           '</div>' +
-          '<button type="button" class="btn btn-secondary btn-sm" id="explode-toggle">Toggle Exploded View</button>' +
+          '<div class="exp-meta-row">' +
+            '<span class="exp-phase-pill" id="exp-phase">01 · Stacked</span>' +
+            '<span class="exp-pct-num" id="exp-pct-num">00%</span>' +
+            '<button type="button" class="btn btn-secondary btn-sm" id="explode-toggle">Toggle Exploded</button>' +
+          '</div>' +
         '</div>' +
         '<div class="exploded-layout">' +
           '<div class="exploded-stage" aria-label="Interactive 3D wealth stack">' +
             '<div class="stack-3d">' +
+              '<div class="stack-vault-ring" aria-hidden="true"></div>' +
               '<a class="stack-plate" href="#/budget" data-route="/budget" style="--idx:0;--plate-accent:#94a3b8;--plate-glow:rgba(148,163,184,0.35)"><span class="stack-plate-idx">01</span><span class="stack-plate-name">Cashflow</span></a>' +
               '<a class="stack-plate" href="#/plan" data-route="/plan" style="--idx:1;--plate-accent:#30d158;--plate-glow:rgba(48,209,88,0.38)"><span class="stack-plate-idx">02</span><span class="stack-plate-name">Safety Fund</span></a>' +
               '<a class="stack-plate" href="#/goals" data-route="/goals" style="--idx:2;--plate-accent:#0a84ff;--plate-glow:rgba(10,132,255,0.45)"><span class="stack-plate-idx">03</span><span class="stack-plate-name">SIP Growth</span></a>' +
@@ -5485,7 +5753,9 @@ window.hydrateVoultAssets = function () {
             '<a class="stack-item" href="#/budget" data-route="/budget"><span style="display:flex;align-items:center;gap:10px;"><span class="stack-dot" style="background:#94a3b8"></span><span><strong>01 · Monthly Cashflow</strong><br><span class="muted" style="font-size:12px;">Needs / Wants / Save &amp; daily limit</span></span></span><span class="muted">→</span></a>' +
           '</div>' +
         '</div>' +
+        '<div class="exp-progress-bar" aria-hidden="true"><i></i></div>' +
       '</section>' +
+      '</div>' +
 
       /* === FULL-BLEED EDITORIAL CHAPTER BAND (03 // DISCIPLINE) === */
       '<section id="editorial-chapter" class="ed-chapter reveal">' +
@@ -5494,7 +5764,7 @@ window.hydrateVoultAssets = function () {
         '<div class="ed-chapter-num" aria-hidden="true">03</div>' +
         '<div class="ed-chapter-inner">' +
           '<div class="ed-chapter-kicker">Chapter 03 // The Discipline</div>' +
-          '<h2 class="ed-chapter-title">Quiet habits.<br>Loud compounding.</h2>' +
+          '<h2 class="ed-chapter-title"><span class="ed-line-l">Quiet habits.</span><span class="ed-line-r">Loud compounding.</span></h2>' +
           '<p class="ed-chapter-copy">Great wealth plans aren\'t complicated spreadsheets. They\'re a few automated layers stacked in the right order — safety first, tax awareness next, long-term compounding on top.</p>' +
         '</div>' +
         '<div class="ed-chapter-rail" aria-hidden="true"><i></i></div>' +
@@ -5531,7 +5801,7 @@ window.hydrateVoultAssets = function () {
       '</section>' +
 
       /* === MACRO BENTO SHOWCASE GRID === */
-      '<section class="macro-grid reveal" aria-label="Explore core modules">' +
+      '<section id="macro-bento" class="macro-grid reveal" aria-label="Explore core modules">' +
         '<a class="macro-card" href="#/goals" data-route="/goals">' +
           '<img src="/assets/compounding.jpg" alt="Compounding growth blocks" loading="lazy" />' +
           '<div class="macro-scrim"></div>' +
@@ -7220,6 +7490,16 @@ window.hydrateVoultAssets = function () {
       initScrollEffects();
       initHeroCockpit();
       initWealthBuilder();
+      var spyNav = document.getElementById('chap-spy');
+      if (spyNav && !spyNav.__bound) {
+        spyNav.__bound = true;
+        spyNav.querySelectorAll('button[data-spy]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var target = document.getElementById(btn.getAttribute('data-spy'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+      }
       var expToggle = document.getElementById('explode-toggle');
       var expBandInit = document.getElementById('exploded-stack');
       if (expToggle && expBandInit && !expToggle.__bound) {
